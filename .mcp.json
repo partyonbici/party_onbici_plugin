@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "party-onbici": {
+      "type": "http",
+      "url": "https://mcp.partyonbici.com/mcp"
+    }
+  }
+}
