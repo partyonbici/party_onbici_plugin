@@ -11,7 +11,7 @@
   "repository": "https://github.com/partyonbici/party_onbici_plugin",
   "license": "MIT",
   "keywords": ["cycling", "bike", "group rides", "bike bus", "routes", "commuting"],
-  "icon": "./logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://www.partyonbici.com/mcp/",
   "supportUrl": "https://www.partyonbici.com/contact/",
   "privacyPolicyUrl": "https://www.partyonbici.com/policies/privacy-policy/",
