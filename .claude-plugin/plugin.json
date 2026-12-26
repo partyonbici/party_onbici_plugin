@@ -8,7 +8,7 @@
     "url": "https://www.partyonbici.com/"
   },
   "homepage": "https://www.partyonbici.com/mcp/",
-  "repository": "https://github.com/partyonbici/party-onbici-plugin",
+  "repository": "https://github.com/partyonbici/party_onbici_plugin",
   "license": "MIT",
   "keywords": ["cycling", "bike", "group rides", "bike bus", "routes", "commuting"],
   "icon": "./logo.png",
