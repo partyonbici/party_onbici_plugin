@@ -32,11 +32,26 @@ what Claude may do, and Claude sees only what you could see in the app.
 
 - **Runs:** nothing on your computer. The plugin is text files and a web address. It has no scripts, hooks or packages.
 - **Sends:** what a request needs, such as place names, stops, dates and ride details, to `mcp.partyonbici.com`.
-  It connects to no other address. Party Onbici looks up places, routes and forecasts with its own suppliers.
+  It connects to no other address.
 - **Changes:** with your permission, your rides, routes and collections. Invitations are emailed as soon as they are
   sent and cannot be recalled.
 - **Stores:** nothing itself. What you save goes into your Party Onbici account. The
   [privacy policy](https://www.partyonbici.com/policies/privacy-policy/#ai-assistants) says what is kept and for how long.
+
+## Suppliers Party Onbici uses
+
+The plugin and its skills talk only to Party Onbici. To do what you ask, Party Onbici's own servers use:
+
+| Supplier | What for |
+|---|---|
+| Stadia Maps | Looking up places, planning routes and drawing maps |
+| Azure Maps | The weather along a route |
+| Amazon Web Services | Hosting, sending emails, and checking the text of group rides for abusive language |
+| Firebase Cloud Messaging and Apple Push Notification Services | Notifying riders, for example when a ride changes |
+| Datadog and Sentry | Finding faults on our servers |
+
+If you make a ride or route public, its web address may be sent to search engines such as Bing, so that people can
+find it.
 
 Live rides, group tracking and turn-by-turn directions stay in the Party Onbici app.
 
