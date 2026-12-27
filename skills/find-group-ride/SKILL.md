@@ -21,6 +21,8 @@ Uses the Party Onbici connector. Searching needs no account. Joining does.
    - `min_age`, `max_age` and `only_for`, which limit who may ride
    - distance, stops, times and difficulty against what the person asked for
 5. **Add the weather** with `get_route_weather` when the ride starts within 48 hours. There is no forecast before that.
+   If the person asks what it is like to ride in an area, rather than about one ride, use `get_cycling_conditions` with
+   the suburb or city. It needs them to sign in.
 
 ## Answer
 

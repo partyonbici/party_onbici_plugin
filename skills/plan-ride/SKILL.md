@@ -1,6 +1,6 @@
 ---
 name: plan-ride
-description: Plan a cycling route through places the rider names, check its distance, climb, bike paths and weather, then save it as a route or a group ride on Party Onbici. Use when someone wants to plan a bike ride, compare cycling routes, save a cycling route, or organise a group ride for others to join.
+description: Plan a cycling route through places the rider names, check its distance, climb, bike paths and weather, then save it as a route or a group ride on Party Onbici. Use when someone wants to plan a bike ride, compare cycling routes, save a cycling route, organise a group ride for others to join, or know what it is like to ride at a place now or in the next two days.
 ---
 
 # Plan a ride
@@ -44,6 +44,19 @@ A ride can be made more closed later with `update_party`, but opened up only on 
 
 `get_route_weather` works on a saved route or a group ride, not on a plan, and from 48 hours before the start. For a
 saved route, also give the date and `departure_time`. If the ride is further away, say when to ask again.
+
+For a plan that is not saved, or a question such as "what is it like to ride in Marrickville now?", use
+`get_cycling_conditions`. It needs the person to sign in.
+
+- Give `place` as a suburb or city, or a saved place such as "home". It takes no coordinates. If you do not know where
+  they mean, ask. If the answer has `unclear`, ask its question and show the options.
+- For a later time, give `date` and `time` together, up to 48 hours ahead. Leave both out for now.
+- Lead with `riding_rating` and anything in `watch_for`. The riding and mosquito ratings are for the whole day, not the
+  hour.
+- For now, say when the readings were last updated, from `measured_at`.
+- If `place_assumed` is true, say which area the answer is for.
+- Pass on each warning with its `disclaimer`. An empty `warnings` does not prove there is none, because not every
+  country is covered. Say what is in `unavailable`.
 
 ## On the way
 

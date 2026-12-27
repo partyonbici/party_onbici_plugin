@@ -8,6 +8,7 @@ group bike rides, and adds four skills that show Claude how to use it well.
 - "Find a relaxed group ride near Marrickville this weekend."
 - "Plan a ride from my office to the beach with a coffee stop, then check the weather."
 - "Plan a bike bus to school from these five streets, arriving at 8:45 am."
+- "What is it like to ride in Marrickville right now?"
 - "Compare the cycling scorecards of Milan, Turin and Bologna."
 
 ## What is in it
@@ -24,9 +25,9 @@ group bike rides, and adds four skills that show Claude how to use it well.
 
 You can search public rides and routes, look up places, plan a ride and see city scorecards without an account.
 
-To see your own rides, or to let Claude create, change, join or leave rides, connect Party Onbici and sign in. On
-claude.ai, open the plugin's page and use **Connectors**. In Claude Code, type `/mcp`. You choose at sign-in
-what Claude may do, and Claude sees only what you could see in the app.
+To check cycling conditions at a place, see your own rides, or let Claude create, change, join or leave rides,
+connect Party Onbici and sign in. On claude.ai, open the plugin's page and use **Connectors**. In Claude Code, type
+`/mcp`. You choose at sign-in what Claude may do, and Claude sees only what you could see in the app.
 
 ## What it runs, sends and stores
 
@@ -45,7 +46,7 @@ The plugin and its skills talk only to Party Onbici. To do what you ask, Party O
 | Supplier | What for |
 |---|---|
 | Stadia Maps | Looking up places, planning routes and drawing maps |
-| Azure Maps | The weather along a route |
+| Azure Maps | The weather along a route, and cycling conditions at a place |
 | Amazon Web Services | Hosting, sending emails, and checking the text of group rides for abusive language |
 | Firebase Cloud Messaging and Apple Push Notification Services | Notifying riders, for example when a ride changes |
 | Datadog and Sentry | Finding faults on our servers |
