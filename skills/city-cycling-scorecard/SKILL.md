@@ -39,4 +39,4 @@ If a city has no scorecard, say so. Do not fill the gap with a figure from somew
 
 Someone who represents a city can ask for its portal with `get_city_report`: recommended actions, suggested places for
 new bike paths, and what residents asked for. It needs them to sign in and to have been given access to that city. If it
-is refused, say that access is granted by Party Onbici, and give https://www.partyonbici.com/contact/.
+is refused, say that access is granted by Party Onbici, and that they can ask for it on the website's contact page.
