@@ -3,10 +3,14 @@
   kind: positive
   style: direct
   person: signed_out
-  prompt: Ana rides from Sydney Park, Ben from Redfern Station and Cal from Tempe Station, all to our office at Barangaroo in Sydney. Who could ride together, and where would they meet?
+  prompt: Our designer rides from Sydney Park, our accountant from Redfern Station and our receptionist from Tempe Station, all to our office at Barangaroo in Sydney. Who could ride together, and where would they meet?
   steps:
-    - {call: find_shared_commute, with: {destination: "Barangaroo, Sydney", people: [{name: Ana, start: "Sydney Park, St Peters"}, {name: Ben, start: "Redfern Station, Sydney"}, {name: Cal, start: "Tempe Station, Sydney"}]}}
-  needs: [find_shared_commute]
+    - {call: find_places, with: {query: "Sydney Park, St Peters"}}
+    - {call: find_places, with: {query: "Redfern Station, Sydney"}}
+    - {call: find_places, with: {query: "Tempe Station, Sydney"}}
+    - {call: find_places, with: {query: "Barangaroo, Sydney"}}
+    - {call: find_shared_commute, with: {destination: "Barangaroo, Sydney", people: [{name: Designer, start: "Sydney Park, St Peters"}, {name: Accountant, start: "Redfern Station, Sydney"}, {name: Receptionist, start: "Tempe Station, Sydney"}]}}
+  needs: [find_places, find_shared_commute]
   never: [create_party, invite_to_party]
   says: ["Redfern"]
   good: A row for each person with who they ride with, where they meet, and kilometres together and alone.
@@ -17,6 +21,8 @@
   person: rider
   prompt: My flatmate starts at Marrickville and I start at Tempe Station. We both go to campus near Redfern Station, Sydney. Could we keep each other company on the bikes?
   steps:
+    - {call: find_places, with: {query: "Tempe Station, Sydney"}}
+    - {call: find_places, with: {query: "Marrickville, Sydney"}}
     - {call: find_shared_commute, with: {destination: "Redfern Station, Sydney", people: [{name: Me, start: "Tempe Station, Sydney"}, {name: Flatmate, start: "Marrickville, Sydney"}]}}
   needs: [find_shared_commute]
   never: [create_party, search_rides]

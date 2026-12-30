@@ -296,12 +296,15 @@
    "FGR-13",
    "OGR-01",
    "PBB-01",
-   "PLR-01"
+   "PLR-01",
+   "PSC-01",
+   "PSC-02"
   ],
   "skills": [
    "find-cycling-routes",
    "find-group-ride",
-   "plan-bike-bus"
+   "plan-bike-bus",
+   "plan-shared-commute"
   ]
  },
  "find_shared_commute": {

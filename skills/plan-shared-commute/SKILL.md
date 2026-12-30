@@ -24,9 +24,16 @@ home addresses, use the nearest corner or station instead, and do not repeat the
 ## Steps
 
 1. Check that everybody goes to the same place, and add the city or suburb to each start and to the destination.
-2. Use `find_shared_commute` with `destination` and `people`.
-3. If a start could be several places, ask which.
-4. Show the result.
+2. **Look up every start and the destination** with `find_places` before anything else. `find_shared_commute` does not say
+   which place it used, so a wrong one cannot be seen afterwards.
+   - Take the result that is the right kind of place in the right suburb. A shop, a garden or a street that only shares
+     the name is the wrong one.
+   - If several fit, ask which.
+   - If none is right, look up the suburb alone and say that you used its middle, or ask for a nearby corner.
+3. Use `find_shared_commute` with `destination` and `people`, and give each `address` exactly as `find_places` returned it.
+4. **Check that each `distance_km` makes sense,** using the positions you looked up. If somebody seems far too near or too
+   far, do not show their row as a result. Look the place up again, or say that it could not be found.
+5. Show the result, with the place used for each person.
 
 With more than eight people, split them by side of town and run each group. Say that people in different groups were not
 compared.

@@ -22,7 +22,7 @@ Three different things are easy to mix up:
 | `join_party` | Changes | `rides:write` | find-group-ride | 3 |
 | `leave_party` | Changes, and can overwrite or remove | `rides:write` | find-group-ride | 1 |
 | `invite_to_party` | Changes, and can overwrite or remove | `rides:write` | organise-group-rides | 2 |
-| `find_places` | Reads | No account needed. Signed in: `rides:read` | find-cycling-routes, find-group-ride, plan-bike-bus | 14 |
+| `find_places` | Reads | No account needed. Signed in: `rides:read` | find-cycling-routes, find-group-ride, plan-bike-bus, plan-shared-commute | 16 |
 | `plan_ride` | Reads | No account needed. Signed in: `rides:read` | organise-group-rides, plan-bike-bus, plan-ride | 11 |
 | `search_routes` | Reads | No account needed | check-cycling-conditions, curate-route-collection, find-cycling-routes | 6 |
 | `get_route` | Reads | No account needed. Signed in: `rides:read` | curate-route-collection, find-cycling-routes | 2 |
@@ -67,7 +67,7 @@ Three different things are easy to mix up:
 | `plan-ride` | Working out a new route and saving it | Yes, after a yes | 4 |
 | `curate-route-collection` | Collections, tours in stages and route files | Yes, after a yes | 10 |
 | `check-cycling-conditions` | Whether and when to ride | No | 6 |
-| `plan-shared-commute` | Who can ride together to one place | No | 1 |
+| `plan-shared-commute` | Who can ride together to one place | No | 2 |
 | `plan-bike-bus` | A timetable with pick-up stops, once or every week | Yes, after a yes | 8 |
 | `organise-group-rides` | Creating, running, changing and cancelling rides | Yes, after a yes | 11 |
 | `review-my-cycling` | A rider's own totals and recaps, and the connected account | No | 4 |
