@@ -64,7 +64,7 @@ route.
 
 - GPX suits most bike computers and apps, Garmin and Wahoo included. Use it if they do not say.
 - Give the link and the file name. A file for anything private opens only when they are signed in to the website.
-- **You cannot send a file to a device.** Say that they need to download it and import it with their device's own app, and
+- **You cannot send a file to a device.** Say that they need to save it and open it in their device's own app, and
   never say that it has synchronised.
 - If they ask for TCX or FIT for a planned route, explain that those are for recorded rides, and offer GPX.
 

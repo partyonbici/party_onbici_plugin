@@ -1,6 +1,6 @@
 ---
 name: check-cycling-conditions
-description: Check what it is like to ride a bike at a place now or within the next 48 hours, or along a saved route or group ride, with rain, wind and gusts, temperature, UV, air quality, mosquitoes and official warnings, and compare departure times. Use when someone asks whether to ride, when to leave, what to wear on the bike, or what the weather will do on a ride they joined, lead or planned. Only for cycling. Not for the weather at a wedding, a garden party or anything else without a bike.
+description: Check what it is like to ride a bike at a place now or within the next 48 hours, or along a saved route or group ride, with rain, wind and gusts, temperature, sun strength, air quality, mosquitoes and official warnings, and compare departure times. Use when someone asks whether to ride, when to leave, what to wear on the bike, or what the weather will do on a ride they joined, lead or planned. Only for cycling. Not for the weather at a wedding, a garden party or anything else without a bike.
 ---
 
 # Check cycling conditions
@@ -54,8 +54,8 @@ and gusts, temperature. Say which is better and what makes it better. Every time
 - **How old it is.** For now, give the time in `measured_at`.
 - **Air quality** is given for now only. Do not carry it over to tomorrow.
 - **Gusts** matter more than the average wind on bridges and open paths.
-- **Light and sun.** At a place, `daylight` says whether the sun is up in that hour, and `uv_index` how strong it is. The
-  forecast along a route has neither, so say so, or check the start as a place.
+- **Light and sun.** At a place, `daylight` says whether the sun is up in that hour, and the ultraviolet index beside it
+  how strong it is. The forecast along a route has neither, so say so, or check the start as a place.
 - **Warnings.** Pass on every warning with its `disclaimer`, unshortened. They cover only the hours asked for, and not
   every country, so an empty `warnings` does not prove there is none.
 - **What is missing.** Name what is listed in `unavailable`. No air quality figure is not good air quality.
