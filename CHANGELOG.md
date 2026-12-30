@@ -2,7 +2,16 @@
 
 Every platform has the same version from 1.2.0.
 
+## 1.2.1 (not released)
+
+### Changed
+
+- Reworded two lines, in the skills on conditions and on collections. Claude's directory reads our name for the UV index
+  as a setting of a package manager, and refuses it. The skills do the same as before.
+
 ## 1.2.0 (not released)
+
+Claude's directory refused it, and 1.2.1 follows. For ChatGPT it was sent for review on 31 December 2026.
 
 ### Added
 

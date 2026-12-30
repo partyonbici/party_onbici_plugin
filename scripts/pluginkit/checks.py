@@ -21,11 +21,16 @@ SECTIONS = ("## Good requests for this skill", "## Always")
 #: A skill that changes things also carries the shared rules on changing them.
 CHANGING = "## Before you change anything"
 
-#: What a skill may not hold. Claude's directory refuses the first three (releases 1.0.1 and 1.1.0).
+#: What a skill may not hold. Claude's directory refuses the first five (releases 1.1.0 and 1.2.0). It matches words, so
+#: the name of our own field for the UV index counted as a setting of the package manager uv.
 NOT_IN_A_SKILL = {
     "a web address": re.compile(r"https?://|\bwww\.|\b[a-z0-9-]+\.(com|org|io|net)\b"),
     "a code block": re.compile(r"```|~~~"),
     "a shell variable": re.compile(r"\$[A-Za-z{(]"),
+    "the name of a package manager": re.compile(
+        r"\b(npm|npx|pnpm|yarn|bun|bunx|deno|uv|uvx|pip|pipx|poetry|conda|brew|cargo)(_[a-z_]*)?\b", re.IGNORECASE
+    ),
+    "the word install or download": re.compile(r"\b(install|download)(s|ed|ing)?\b", re.IGNORECASE),
     "one platform's name for a tool": re.compile(r"mcp__|mcp\.|functions\."),
     "the name of one assistant": re.compile(r"\b(Claude|ChatGPT|Codex|Gemini|Copilot|OpenAI|Anthropic)\b"),
     "an instruction about other plugins": re.compile(r"\bother (plugins|connectors|apps|skills)\b", re.IGNORECASE),
