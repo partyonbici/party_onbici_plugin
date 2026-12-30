@@ -18,13 +18,18 @@ jobs:
     name: Skills, packages and scenarios
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest we promise in README.md, and the one a release is checked with.
+        python: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.13"
+          python-version: ${{ matrix.python }}
       - run: python -m pip install --quiet -r requirements-dev.txt
       - name: Check the source
         run: python scripts/plugin.py check
@@ -39,6 +44,7 @@ jobs:
           python scripts/plugin.py build
           diff -r first dist
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.python == '3.13'
         with:
           name: packages
           path: dist/*.zip

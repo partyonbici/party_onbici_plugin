@@ -4,7 +4,8 @@ updates:
     directory: /
     schedule: {interval: monthly}
     groups: {actions: {patterns: ["*"]}}
-  - package-ecosystem: pip
+  # Not pip: that one drops what requirements-dev.txt holds for Windows and for older versions of Python.
+  - package-ecosystem: uv
     directory: /
     schedule: {interval: monthly}
     groups: {checks: {patterns: ["*"]}}

@@ -55,3 +55,14 @@ def test_every_test_tool_is_pinned_to_its_contents():
     lines = (ROOT / "requirements-dev.txt").read_text().replace("\\\n", " ").splitlines()
     pinned = [line for line in lines if line.strip() and not line.startswith("#")]
     assert pinned and all("==" in line and "--hash=sha256:" in line for line in pinned)
+
+
+def test_the_test_tools_install_on_windows_and_on_the_oldest_python_we_promise():
+    """Dependabot's pip mode left out what only they need, and the checks on Linux did not notice."""
+    pinned = (ROOT / "requirements-dev.txt").read_text()
+    oldest = re.search(r"^Python (3\.\d+) or later", (ROOT / "README.md").read_text(), re.MULTILINE)[1]
+    assert f"--universal --python-version {oldest} " in pinned.splitlines()[1]
+    assert re.search(r"^colorama==.* sys_platform == 'win32'", pinned, re.MULTILINE), "pytest needs it on Windows"
+    assert oldest in WORKFLOWS["validate.yml"]["jobs"]["source"]["strategy"]["matrix"]["python"]
+    updates = yaml.safe_load((ROOT / ".github/dependabot.yml").read_text())["updates"]
+    assert {update["package-ecosystem"] for update in updates} == {"github-actions", "uv"}
