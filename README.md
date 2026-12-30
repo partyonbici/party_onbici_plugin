@@ -1,33 +1,55 @@
 # Party Onbici
 
 Ride bikes together. This plugin connects Claude to [Party Onbici](https://www.partyonbici.com/), a free app for
-group bike rides, and adds four skills that show Claude how to use it well.
+group bike rides, and adds twelve skills that show Claude how to use it well.
 
 ## What you can ask
 
-- "Find a relaxed group ride near Marrickville this weekend."
-- "Plan a ride from my office to the beach with a coffee stop, then check the weather."
-- "Plan a bike bus to school from these five streets, arriving at 8:45 am."
-- "What is it like to ride in Marrickville right now?"
+- "Find a relaxed group ride near Marrickville this weekend. I have never been on one."
+- "Plan a ride from my office to the beach with a coffee stop."
+- "Is seven or nine better for my ride to work tomorrow?"
+- "Plan a bike bus to school from these five corners, arriving at 8:45 am."
+- "Put together a three-day bike trip along the Po."
+- "How far have I ridden in the last month?"
 - "Compare the cycling scorecards of Milan, Turin and Bologna."
+- "What changed in my city since the last committee meeting?" (for officials with access to it)
 
 ## What is in it
 
-| Part | What it does |
-|---|---|
-| `find-group-ride` skill | Finds rides near you that you can join, and checks the details first |
-| `plan-ride` skill | Plans a route through your stops, and saves it or turns it into a group ride |
-| `plan-bike-bus` skill | Works out a timetable for a ride that picks people up on the way |
-| `city-cycling-scorecard` skill | Explains and compares cities on the City Cycling Index |
-| Party Onbici connector | The hosted service the skills use, at `https://mcp.partyonbici.com/mcp` |
+| Skill | What it does | Changes anything? |
+|---|---|---|
+| `find-group-ride` | Finds rides you can join, checks they suit you, and joins or leaves them | After you say yes |
+| `find-cycling-routes` | Finds and compares routes, and places to park, repair and refill | No |
+| `plan-ride` | Plans a new route through your stops and saves it | After you say yes |
+| `curate-route-collection` | Keeps routes together, plans tours in stages and gets files for a bike computer | After you say yes |
+| `check-cycling-conditions` | Says what riding is like at a place or along a route in the next 48 hours | No |
+| `plan-shared-commute` | Works out who of two to eight people can ride together | No |
+| `plan-bike-bus` | Works out a timetable with pick-up stops, and sets it up once or every week | After you say yes |
+| `organise-group-rides` | Sets up, briefs, changes, invites people to and cancels your rides | After you say yes |
+| `review-my-cycling` | Sums up your own riding and past rides | No |
+| `city-cycling-scorecard` | Explains and compares cities on the City Cycling Index | No |
+| `city-cycling-briefing` | Briefs city officials who have access to their city's portal | No |
+| `organisation-cycling-report` | Reports for people who run a workplace, school or club | No |
+
+The skills use the Party Onbici connector, the hosted service at `https://mcp.partyonbici.com/mcp`.
 
 ## Signing in
 
-You can search public rides and routes, look up places, plan a ride and see city scorecards without an account.
+You can search public rides and routes, look up places, plan a ride or a bike bus and see city scorecards without an
+account.
 
 To check cycling conditions at a place, see your own rides, or let Claude create, change, join or leave rides,
 connect Party Onbici and sign in. On claude.ai, open the plugin's page and use **Connectors**. In Claude Code, type
-`/mcp`. You choose at sign-in what Claude may do, and Claude sees only what you could see in the app.
+`/mcp`. You choose at sign-in what Claude may do, and Claude sees only what you could see in the app:
+
+| Permission | What it allows |
+|---|---|
+| Your rides | Seeing your rides, routes, collections, organisations and totals |
+| Changes | Creating, changing, joining, leaving and cancelling rides, saving routes and sending invitations |
+| Organisation reports | Reading reports of an organisation you run or report for |
+| City portal | Reading your city's portal, if Party Onbici gave you access to it |
+
+You need to be 16 or older to have an account.
 
 ## What it runs, sends and stores
 
@@ -38,6 +60,24 @@ connect Party Onbici and sign in. On claude.ai, open the plugin's page and use *
   sent and cannot be recalled.
 - **Stores:** nothing itself. What you save goes into your Party Onbici account. The
   [privacy policy](https://www.partyonbici.com/policies/privacy-policy/#ai-assistants) says what is kept and for how long.
+
+## What it cannot do
+
+- Say that a road or a route is safe. The figures come from maps, not from the street.
+- Forecast more than 48 hours ahead.
+- Show where another rider is, who was on a ride, or one person's riding.
+- Send a route to your bike computer. It gives you the file to import.
+- Prove that a new bike path caused more riding, or say how many people cycle in a city.
+
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| Claude says that it needs a permission | Connect Party Onbici again and tick it |
+| It says that the connection has expired | Connect again. Nothing is lost |
+| A ride can be joined only on its page | It is held in our other region. Open the link |
+| Some rides may be missing | One of our two regions did not answer. Ask again in a few minutes |
+| You are not sure whether something was saved | Ask Claude to look, before you ask it to try again |
 
 ## Suppliers Party Onbici uses
 

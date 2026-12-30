@@ -1,7 +1,7 @@
 {
   "name": "party-onbici",
+  "version": "1.2.0",
   "displayName": "Party Onbici",
-  "version": "1.1.1",
   "description": "Find group bike rides, plan cycling routes with their weather, organise rides and bike buses to school, and compare how good cities are for cycling.",
   "author": {
     "name": "Party Onbici",
@@ -10,7 +10,14 @@
   "homepage": "https://www.partyonbici.com/mcp/",
   "repository": "https://github.com/partyonbici/party_onbici_plugin",
   "license": "MIT",
-  "keywords": ["cycling", "bike", "group rides", "bike bus", "routes", "commuting"],
+  "keywords": [
+    "cycling",
+    "bike",
+    "group rides",
+    "bike bus",
+    "routes",
+    "commuting"
+  ],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://www.partyonbici.com/mcp/",
   "supportUrl": "https://www.partyonbici.com/contact/",
