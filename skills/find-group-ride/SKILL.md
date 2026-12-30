@@ -38,7 +38,7 @@ Ask for the place if it is missing. Assume the rest, and say what you assumed.
 5. **Open the best two or three** with `get_ride` before you recommend them. Check `cancelled`, `joining`, `min_age`,
    `max_age`, `only_for`, the start, the times, `distance_km` and `difficulty`. If the distance matters, compare it here,
    because search results do not give it.
-6. **Look for clashes** with `list_my_rides` if they are signed in and mean to join. Mention a ride of theirs at the same
+6. **Look for clashes** with `list_my_rides`, which gives 50 at a time, if they are signed in and mean to join. Mention a ride of theirs at the same
    time.
 7. **Add the weather** with `get_route_weather` when the ride starts within 48 hours.
 
@@ -80,8 +80,13 @@ ride that needs approval, they would have to ask again. An organiser cannot leav
 ## Answer
 
 For each ride: name, day and start time, starting place, distance, how to join, any limit, and its link. Put the best
-match first and say in a few words why. If nothing matches, name the area and dates you searched, then offer one change:
-a wider radius, more days, or no time limit.
+match first and say in a few words why.
+
+If nothing matches, name the area and dates you searched. Then:
+
+- `instead` may hold the `nearest_ride`, with `km_away`, and public `routes` to ride any day. Offer them as what they are:
+  not in the area asked for. Open the ride with `get_ride` before you recommend it.
+- With neither, offer one change: a wider radius, more days, or no time limit. Do not guess why there is nothing.
 
 ## Limits
 

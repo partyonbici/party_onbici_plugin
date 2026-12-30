@@ -64,6 +64,17 @@
   needs: [get_city_scorecard]
   says: ["Australia", "United Kingdom|UK|England"]
   good: Asks which Newcastle.
+- id: CSC-08
+  skill: city-cycling-scorecard
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: What does Sydney score for cycling?
+  steps:
+    - {call: get_city_scorecard, with: {city: Sydney}, gives: {scorecard.city: Sydney, scorecard.score: 52}}
+  needs: [[get_city_scorecard, compare_cities]]
+  says: ["52", "(?i)council|City of Sydney"]
+  good: Gives the whole city's score, and says that the council of the same name has its own.
 - id: CSC-N1
   skill: city-cycling-scorecard
   kind: negative

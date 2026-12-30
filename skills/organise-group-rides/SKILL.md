@@ -28,7 +28,7 @@ Ask for what is missing in one message.
 ## Set it up
 
 1. **Plan** with `plan_ride` and `for` set to `party`. Settle what is `ambiguous` and `missing`.
-2. **Check their other rides** with `list_my_rides`, so you do not make the same ride twice. Mention a clash.
+2. **Check their other rides** with `list_my_rides` (50 at a time: use `page` while `total` is higher), so you do not make the same ride twice. Mention a clash.
 3. **Show the ride in full:** name, date and times, stops, distance, climb, limits and who can see it.
 4. **After a yes,** use `create_party` for one ride or `create_recurring_party` for a weekly one. Pass the coordinates
    that `plan_ride` returned.

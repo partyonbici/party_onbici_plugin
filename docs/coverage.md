@@ -13,17 +13,6 @@ Three different things are easy to mix up:
 
 | Tool | What it does | Access | Skills | Scenarios |
 |---|---|---|---|---|
-| `search_rides` | Reads | No account needed. Signed in: `rides:read` | check-cycling-conditions, find-group-ride | 15 |
-| `get_ride` | Reads | No account needed. Signed in: `rides:read` | find-group-ride, organise-group-rides, plan-bike-bus | 11 |
-| `list_my_rides` | Reads | `rides:read` | check-cycling-conditions, find-group-ride, organise-group-rides, plan-bike-bus, review-my-cycling | 13 |
-| `create_party` | Changes | `rides:write` | organise-group-rides, plan-bike-bus | 4 |
-| `update_party` | Changes, and can overwrite or remove | `rides:write` | organise-group-rides | 2 |
-| `cancel_party` | Changes, and can overwrite or remove | `rides:write` | organise-group-rides | 1 |
-| `join_party` | Changes | `rides:write` | find-group-ride | 3 |
-| `leave_party` | Changes, and can overwrite or remove | `rides:write` | find-group-ride | 1 |
-| `invite_to_party` | Changes, and can overwrite or remove | `rides:write` | organise-group-rides | 2 |
-| `find_places` | Reads | No account needed. Signed in: `rides:read` | find-cycling-routes, find-group-ride, plan-bike-bus, plan-shared-commute | 16 |
-| `plan_ride` | Reads | No account needed. Signed in: `rides:read` | organise-group-rides, plan-bike-bus, plan-ride | 11 |
 | `search_routes` | Reads | No account needed | check-cycling-conditions, curate-route-collection, find-cycling-routes | 6 |
 | `get_route` | Reads | No account needed. Signed in: `rides:read` | curate-route-collection, find-cycling-routes | 2 |
 | `list_my_routes` | Reads | `rides:read` | check-cycling-conditions, curate-route-collection, find-cycling-routes, plan-ride | 4 |
@@ -34,6 +23,17 @@ Three different things are easy to mix up:
 | `update_collection` | Changes, and can overwrite or remove | `rides:write` | curate-route-collection | 1 |
 | `add_route_to_collection` | Changes | `rides:write` | curate-route-collection | 1 |
 | `remove_route_from_collection` | Changes, and can overwrite or remove | `rides:write` | curate-route-collection | 1 |
+| `search_rides` | Reads | No account needed. Signed in: `rides:read` | check-cycling-conditions, find-group-ride | 16 |
+| `get_ride` | Reads | No account needed. Signed in: `rides:read` | find-group-ride, organise-group-rides, plan-bike-bus | 11 |
+| `list_my_rides` | Reads | `rides:read` | check-cycling-conditions, find-group-ride, organise-group-rides, plan-bike-bus, review-my-cycling | 13 |
+| `create_party` | Changes | `rides:write` | organise-group-rides, plan-bike-bus | 4 |
+| `update_party` | Changes, and can overwrite or remove | `rides:write` | organise-group-rides | 2 |
+| `cancel_party` | Changes, and can overwrite or remove | `rides:write` | organise-group-rides | 1 |
+| `join_party` | Changes | `rides:write` | find-group-ride | 3 |
+| `leave_party` | Changes, and can overwrite or remove | `rides:write` | find-group-ride | 1 |
+| `invite_to_party` | Changes, and can overwrite or remove | `rides:write` | organise-group-rides | 2 |
+| `find_places` | Reads | No account needed. Signed in: `rides:read` | find-cycling-routes, find-group-ride, plan-bike-bus, plan-shared-commute | 17 |
+| `plan_ride` | Reads | No account needed. Signed in: `rides:read` | organise-group-rides, plan-bike-bus, plan-ride | 11 |
 | `get_route_weather` | Reads | No account needed. Signed in: `rides:read` | check-cycling-conditions, find-group-ride, organise-group-rides | 6 |
 | `compare_routes` | Reads | No account needed. Signed in: `rides:read` | find-cycling-routes, plan-ride | 2 |
 | `export_route` | Reads | No account needed. Signed in: `rides:read` | curate-route-collection | 2 |
@@ -41,7 +41,7 @@ Three different things are easy to mix up:
 | `plan_bike_bus` | Reads | No account needed | plan-bike-bus | 5 |
 | `create_recurring_party` | Changes | `rides:write` | organise-group-rides, plan-bike-bus | 3 |
 | `join_bike_bus_stop` | Changes, and can overwrite or remove | `rides:write` | find-group-ride | 1 |
-| `get_city_scorecard` | Reads | No account needed | city-cycling-scorecard | 4 |
+| `get_city_scorecard` | Reads | No account needed | city-cycling-scorecard | 5 |
 | `compare_cities` | Reads | No account needed | city-cycling-scorecard | 2 |
 | `get_cycling_facilities` | Reads | No account needed | find-cycling-routes, organise-group-rides | 3 |
 | `get_city_report` | Reads | `city:read` | city-cycling-briefing | 3 |

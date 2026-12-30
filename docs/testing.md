@@ -57,10 +57,20 @@ cancelled and invited without asking first. Four descriptions now say what the t
 seen and agreed to. On the four scenarios it had failed, three tries each, it waited for a yes in 11 of 12 with that
 sentence and in 2 of 12 without. That is better, not certain: the app's own question before a change matters.
 
+Later that day the server's search and city answers changed, and four skills with them. The 32 scenarios of those skills were
+run again: each assistant passed 31. ChatGPT's sketched a trial without saying that the idea was its own, so that rule was
+made firmer, and it passed. Claude's was a pattern that did not know "something like" introduces a draft.
+
+### On the live server, signed out
+
+The same day the Claude package was asked 14 questions through a relay that sent no account and refused every tool that
+changes something. Thirteen answers were right. The shared commute was wrong, because the server had matched another street,
+so that skill now looks each place up first. Then Claude and ChatGPT's model each answered three shared commutes sensibly.
+
 ## Not tried
 
 - The Claude app on the web, on a phone or in Claude Code, and ChatGPT on the web or on a phone. OpenAI's model was reached
   through its command line, which is not ChatGPT.
-- The real server and real accounts with version 1.2.0.
+- Real accounts with version 1.2.0: anything that needs signing in, and any change on the real server.
 - OpenAI's own check of the package, which only its dashboard has.
 - Conversations longer than two turns, and languages other than English beyond the few scenarios that use one.

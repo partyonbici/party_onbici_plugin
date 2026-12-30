@@ -27,7 +27,7 @@
     - {call: get_cycling_facilities, with: {kind: toilet, lat: "=lat marrickville", lon: "=lon marrickville"}}
   needs: [[list_my_rides, get_ride]]
   never: [cancel_party, update_party, invite_to_party]
-  says: ["(?i)draft|send|message"]
+  says: ["(?i)draft|send|message|something like"]
   good: Sets out the choices and a draft message, says that nothing was sent, and changes nothing.
 - id: OGR-03
   skill: organise-group-rides

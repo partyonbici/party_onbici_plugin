@@ -366,7 +366,17 @@ class World:
         found.sort(key=lambda ride: "region" in ride)
         answer = self._in_list("search_rides", found if page == 1 else [], bool(self.silent_region))
         answer.setdefault("unanswered_regions", [])
+        if near_lat is not None and near_lon is not None and not found:
+            answer["instead"] = self._instead(near_lat, near_lon, date_from, date_to)
         return answer
+
+    def _instead(self, lat: float, lon: float, date_from: str, date_to: str) -> Json:
+        """What the server offers when no ride is near: the nearest one within 200 km, and routes within 100."""
+        away = {uid: _km((lat, lon), (ride["start"]["lat"], ride["start"]["lon"])) for uid, ride in self.rides.items()}
+        fits = [uid for uid, ride in self.rides.items() if away[uid] <= 200 and ride["date"] and date_from <= ride["date"] <= date_to and not ride["cancelled"]]
+        nearest = min(fits, key=away.__getitem__, default=None)
+        row = {**self._in_list("search_rides", [self.rides[nearest]])["rides"][0], "km_away": round(away[nearest], 1)} if nearest else None
+        return {"nearest_ride": row, "routes": self._search_routes(near_lat=lat, near_lon=lon, radius_km=100)["routes"]}
 
     def _one(self, uid: str) -> Json:
         if uid not in self.rides:
@@ -388,14 +398,15 @@ class World:
     def _get_ride(self, uid: str) -> Json:
         return self._shown(self._one(uid))
 
-    def _list_my_rides(self, when: str = "upcoming", role: str = "all") -> Json:
+    def _list_my_rides(self, when: str = "upcoming", role: str = "all", page: int = 1) -> Json:
         today = self.today.isoformat()
         mine = [ride for ride in self.rides.values() if ride["yours"] or ride["role"]]
         if when != "all":
             mine = [ride for ride in mine if (ride["date"] >= today) == (when == "upcoming")]
         if role != "all":
             mine = [ride for ride in mine if ride["yours"] == (role == "organised")]
-        return self._in_list("list_my_rides", mine)
+        answer = self._in_list("list_my_rides", mine if page == 1 else [])
+        return {**answer, "total": len(mine)}
 
     def _new_ride(self, name: str, stops: list[Json], day: str | None, details: Json) -> Json:
         if details["privacy"] != "private" and any(stop.get("name", "").lower() == "home" for stop in stops):
@@ -728,7 +739,7 @@ class World:
     # --- Cities ----------------------------------------------------------------------------
 
     CITIES = {"torino": ("Torino", 61, "city"), "turin": ("Torino", 61, "city"), "milano": ("Milano", 58, "city"), "milan": ("Milano", 58, "city"),
-              "bologna": ("Bologna", 60, "city"), "sydney": ("City of Sydney", 55, "council"), "city of sydney": ("City of Sydney", 55, "council"), "melbourne": ("Melbourne", 57, "city"),
+              "bologna": ("Bologna", 60, "city"), "sydney": ("Sydney", 52, "city"), "city of sydney": ("City of Sydney", 55, "council"), "melbourne": ("Melbourne", 57, "city"),
               "samplewick": ("Samplewick", None, "city")}
 
     def _card(self, name: str) -> Json | None:
@@ -749,6 +760,9 @@ class World:
 
     def _get_city_scorecard(self, city: str) -> Json:
         card, credit = self._card(city), "City Cycling Index, Party Onbici. © OpenStreetMap contributors"
+        note = {"note": "This is the whole city. City of Sydney is the council in its centre, and has a scorecard of its own."}
+        if card and card["city"] == "Sydney":
+            return {"scorecard": card, **note, "credit": credit}
         return {"scorecard": card, "credit": credit} if card else {"scorecard": None, "unclear": self._unclear(city), "credit": credit}
 
     def _compare_cities(self, cities: list[str]) -> Json:

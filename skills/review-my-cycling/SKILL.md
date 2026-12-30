@@ -42,7 +42,8 @@ list of latest rides stops at 20, so do not add it up to stand for a period. Say
 `get_ride_recap` takes one of two:
 
 - `recorded_ride_uid`, for a ride they recorded. Get it from `latest_rides`.
-- `ride_uid`, for a group ride they led. Get it from `list_my_rides` with `when` set to `past`.
+- `ride_uid`, for a group ride they led. Get it from `list_my_rides` with `when` set to `past`. It
+  gives the newest 50 first: use `page` for older ones, and never count a page as all their rides.
 
 A recorded ride has distance, time, average and top speed, climb, bike paths and CO2. The time leaves out stops.
 

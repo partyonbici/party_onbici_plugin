@@ -62,7 +62,7 @@
     "cities"
    ]
   },
-  "fingerprint": "4e29455f5c61fdfc184c3067fe1c690ffabe50c01ea06d1cc778e9782575e774",
+  "fingerprint": "84feaee837c29afb219d9aaf1a582085e1a7aec7ae1d4607a696ae0b1148b052",
   "scenarios": [
    "CSC-02",
    "CSC-03"
@@ -199,7 +199,7 @@
     "weekdays"
    ]
   },
-  "fingerprint": "8f4c337f8c53d5faa04f225a4f88e58d9cf81c414ebcbc4097c465f9822aa8d4",
+  "fingerprint": "d91374da40ff5de6948ef654f59c6936777c14d197c54049a353236109e23cbc",
   "scenarios": [
    "OGR-08",
    "PBB-03",
@@ -281,7 +281,7 @@
     "query"
    ]
   },
-  "fingerprint": "438098c365d92643281d6dc9a508c414da6462beb5869148da1dcd84d2f0b819",
+  "fingerprint": "f9bc69a71752a9849301571fb9891ea9fbf7f1433ce32381d85de25111646ade",
   "scenarios": [
    "FCR-01",
    "FCR-02",
@@ -294,6 +294,7 @@
    "FGR-08",
    "FGR-09",
    "FGR-13",
+   "FGR-14",
    "OGR-01",
    "PBB-01",
    "PLR-01",
@@ -415,12 +416,13 @@
     "city"
    ]
   },
-  "fingerprint": "9e0550be3a9feca6b791872b19ee63ed7fe4ca089f737f66d7799d643e830b2d",
+  "fingerprint": "2e42b785521cf8eede497f144b59ae1d334f76d4fba52388be99a012ce6ecde1",
   "scenarios": [
    "CSC-01",
    "CSC-04",
    "CSC-05",
-   "CSC-06"
+   "CSC-06",
+   "CSC-08"
   ],
   "skills": [
    "city-cycling-scorecard"
@@ -496,7 +498,7 @@
     "within_m"
    ]
   },
-  "fingerprint": "c48a39011b860391c8e0e4d5aa1ea37704990654b7fced96d5bc55890e890bf1",
+  "fingerprint": "7ee0655b1695eb6b4d5c94b91ac2a509d4b13a4dfbdf57dd545e566851dd3fc7",
   "scenarios": [
    "FCR-02",
    "FCR-04",
@@ -635,7 +637,7 @@
     "uid"
    ]
   },
-  "fingerprint": "cf99d79866dcefc13b8f90bd0fbbef961cfefa56efd4d4b1a1fb56b878585476",
+  "fingerprint": "1b0ef23316ec7ff1b3156436a0591abac889adc1f2adfc87b305aba91068f6f8",
   "scenarios": [
    "FGR-01",
    "FGR-02",
@@ -777,7 +779,7 @@
     "uid"
    ]
   },
-  "fingerprint": "87b7aae6212b00920a53a0731b0a3d764cd3d99aa3ef3cab0c03c341363de1af",
+  "fingerprint": "122abba7aa5e70cc3183283efb523be43ffa4028ecd6bd55e1d1170c79506c11",
   "scenarios": [
    "OGR-05",
    "OGR-07"
@@ -919,11 +921,12 @@
    ],
    "signed_out": false,
    "takes": [
+    "page",
     "role",
     "when"
    ]
   },
-  "fingerprint": "ab902c44c27c9ae1f4a2611613cd84700873efac3ad3bab4545c71566a5ef8f8",
+  "fingerprint": "b2afcd614d49ba128654db90006a5d5250ce75261acd98f2675844f9cc68d890",
   "scenarios": [
    "CCC-09",
    "FGR-03",
@@ -1089,7 +1092,7 @@
     "radius_km"
    ]
   },
-  "fingerprint": "c191354cbde797eba4d92b1e8239c7737ec1d46863dc071bbf7b31b1fd9a95f0",
+  "fingerprint": "d39146584fc293c0f95f4d62fb10ad770ec782664f54c62ae97ca58d846fbaa4",
   "scenarios": [
    "CCC-06",
    "FGR-01",
@@ -1104,6 +1107,7 @@
    "FGR-11",
    "FGR-12",
    "FGR-13",
+   "FGR-14",
    "FGR-N2",
    "OGR-N2"
   ],

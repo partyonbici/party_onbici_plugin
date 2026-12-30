@@ -1,9 +1,1797 @@
 {
   "tools": [
     {
+      "name": "search_routes",
+      "title": "Search public cycling routes",
+      "description": "Find cycling routes that riders have made public, by words in their name or description, by length, or near a place. Searching near a place needs its latitude and longitude. Both regions are searched. A route the other region holds has its region named. A region in unanswered_regions could not be asked, so its routes are missing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words to look for in the name or description",
+            "maxLength": 100
+          },
+          "near_lat": {
+            "type": "number",
+            "description": "Latitude",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "near_lon": {
+            "type": "number",
+            "description": "Longitude",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "radius_km": {
+            "type": "number",
+            "description": "How far around that position to look. 25 if left out",
+            "minimum": 5,
+            "maximum": 100
+          },
+          "min_km": {
+            "type": "number",
+            "description": "The shortest length",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "max_km": {
+            "type": "number",
+            "description": "The greatest length",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "page": {
+            "type": "integer",
+            "description": "Which 20, starting at 1",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search public cycling routes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string",
+                  "description": "The route's identifier",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The name its maker gave it",
+                  "maxLength": 500
+                },
+                "description": {
+                  "type": "string",
+                  "description": "What its maker wrote about it",
+                  "maxLength": 20000
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Its page on Party Onbici",
+                  "maxLength": 500
+                },
+                "distance_km": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How long it is"
+                },
+                "climb_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How far it climbs in all"
+                },
+                "descent_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How far it descends in all"
+                },
+                "privacy": {
+                  "type": "string",
+                  "description": "Who can see it",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private"
+                  ]
+                },
+                "region": {
+                  "type": "string",
+                  "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
+                  "enum": [
+                    "syd",
+                    "milan"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "uid",
+                "name",
+                "description",
+                "url",
+                "distance_km",
+                "climb_m",
+                "descent_m",
+                "privacy"
+              ]
+            },
+            "description": "The routes"
+          },
+          "total": {
+            "type": "integer",
+            "description": "How many there are in all"
+          },
+          "unanswered_regions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A region",
+              "enum": [
+                "syd",
+                "milan"
+              ]
+            },
+            "description": "Regions that could not be asked just now. Their results are missing"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "routes",
+          "total"
+        ]
+      },
+      "securitySchemes": [
+        {
+          "type": "noauth"
+        }
+      ]
+    },
+    {
+      "name": "get_route",
+      "title": "Get one route",
+      "description": "Everything about one route: its places, length, climb and share of bike paths. A route the other region holds is looked up there, as a stranger would see it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "The route's uid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "uid"
+        ]
+      },
+      "annotations": {
+        "title": "Get one route",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "The route's identifier",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name its maker gave it",
+            "maxLength": 500
+          },
+          "description": {
+            "type": "string",
+            "description": "What its maker wrote about it",
+            "maxLength": 20000
+          },
+          "url": {
+            "type": "string",
+            "description": "Its page on Party Onbici",
+            "maxLength": 500
+          },
+          "distance_km": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "How long it is"
+          },
+          "climb_m": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "How far it climbs in all"
+          },
+          "descent_m": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "How far it descends in all"
+          },
+          "privacy": {
+            "type": "string",
+            "description": "Who can see it",
+            "enum": [
+              "public",
+              "unlisted",
+              "private"
+            ]
+          },
+          "region": {
+            "type": "string",
+            "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
+            "enum": [
+              "syd",
+              "milan"
+            ]
+          },
+          "start": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "What the place is called",
+                "maxLength": 500
+              },
+              "lat": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Latitude",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Longitude",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "additionalProperties": false,
+            "description": "A place, and where it is when known"
+          },
+          "destination": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "What the place is called",
+                "maxLength": 500
+              },
+              "lat": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Latitude",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Longitude",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "additionalProperties": false,
+            "description": "A place, and where it is when known"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "What the place is called",
+                  "maxLength": 500
+                },
+                "lat": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Latitude",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "lon": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Longitude",
+                  "minimum": -180,
+                  "maximum": 180
+                }
+              },
+              "additionalProperties": false,
+              "description": "A place, and where it is when known"
+            },
+            "description": "The places between them, in riding order"
+          },
+          "bike_path_percent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "How much of it is on bike paths"
+          },
+          "maker": {
+            "type": "string",
+            "description": "The public name of whoever made it",
+            "maxLength": 255
+          },
+          "yours": {
+            "type": "boolean",
+            "description": "Whether this person made it"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "uid",
+          "name",
+          "description",
+          "url",
+          "distance_km",
+          "climb_m",
+          "descent_m",
+          "privacy",
+          "start",
+          "destination",
+          "stops",
+          "maker",
+          "yours"
+        ]
+      },
+      "securitySchemes": [
+        {
+          "type": "noauth"
+        },
+        {
+          "type": "oauth2",
+          "scopes": [
+            "rides:read"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "list_my_routes",
+      "title": "List my routes",
+      "description": "The routes this person has saved, newest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "Which 20, starting at 1",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List my routes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string",
+                  "description": "The route's identifier",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The name its maker gave it",
+                  "maxLength": 500
+                },
+                "description": {
+                  "type": "string",
+                  "description": "What its maker wrote about it",
+                  "maxLength": 20000
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Its page on Party Onbici",
+                  "maxLength": 500
+                },
+                "distance_km": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How long it is"
+                },
+                "climb_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How far it climbs in all"
+                },
+                "descent_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How far it descends in all"
+                },
+                "privacy": {
+                  "type": "string",
+                  "description": "Who can see it",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private"
+                  ]
+                },
+                "region": {
+                  "type": "string",
+                  "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
+                  "enum": [
+                    "syd",
+                    "milan"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "uid",
+                "name",
+                "description",
+                "url",
+                "distance_km",
+                "climb_m",
+                "descent_m",
+                "privacy"
+              ]
+            },
+            "description": "The routes"
+          },
+          "total": {
+            "type": "integer",
+            "description": "How many there are in all"
+          },
+          "unanswered_regions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A region",
+              "enum": [
+                "syd",
+                "milan"
+              ]
+            },
+            "description": "Regions that could not be asked just now. Their results are missing"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "routes",
+          "total"
+        ]
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "rides:read"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "create_route",
+      "title": "Save a route",
+      "description": "Save a cycling route through the places given, for this person to ride or share. It is not a group ride and has no date. Needs coordinates for each stop. Only a private one can stop at a place saved in this person's account, such as home. Privacy has no default.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "What to call the route",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "description": "What riders should know about it",
+            "maxLength": 5000
+          },
+          "privacy": {
+            "type": "string",
+            "description": "Who can see it: public (everyone), unlisted (people with its link) or private (only this person). No default",
+            "enum": [
+              "public",
+              "unlisted",
+              "private"
+            ]
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "lat": {
+                  "type": "number",
+                  "description": "Latitude",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "lon": {
+                  "type": "number",
+                  "description": "Longitude",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "name": {
+                  "type": "string",
+                  "description": "What riders call this place",
+                  "maxLength": 200
+                },
+                "address": {
+                  "type": "string",
+                  "description": "The street address",
+                  "maxLength": 500
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "lat",
+                "lon"
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 50,
+            "description": "The start, any places between in riding order, and the destination"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "privacy",
+          "stops"
+        ]
+      },
+      "annotations": {
+        "title": "Save a route",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "The route's identifier",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name its maker gave it",
+            "maxLength": 500
+          },
+          "description": {
+            "type": "string",
+            "description": "What its maker wrote about it",
+            "maxLength": 20000
+          },
+          "url": {
+            "type": "string",
+            "description": "Its page on Party Onbici",
+            "maxLength": 500
+          },
+          "distance_km": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "How long it is"
+          },
+          "climb_m": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "How far it climbs in all"
+          },
+          "descent_m": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "How far it descends in all"
+          },
+          "privacy": {
+            "type": "string",
+            "description": "Who can see it",
+            "enum": [
+              "public",
+              "unlisted",
+              "private"
+            ]
+          },
+          "region": {
+            "type": "string",
+            "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
+            "enum": [
+              "syd",
+              "milan"
+            ]
+          },
+          "start": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "What the place is called",
+                "maxLength": 500
+              },
+              "lat": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Latitude",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Longitude",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "additionalProperties": false,
+            "description": "A place, and where it is when known"
+          },
+          "destination": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "What the place is called",
+                "maxLength": 500
+              },
+              "lat": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Latitude",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Longitude",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "additionalProperties": false,
+            "description": "A place, and where it is when known"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "What the place is called",
+                  "maxLength": 500
+                },
+                "lat": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Latitude",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "lon": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Longitude",
+                  "minimum": -180,
+                  "maximum": 180
+                }
+              },
+              "additionalProperties": false,
+              "description": "A place, and where it is when known"
+            },
+            "description": "The places between them, in riding order"
+          },
+          "bike_path_percent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "How much of it is on bike paths"
+          },
+          "maker": {
+            "type": "string",
+            "description": "The public name of whoever made it",
+            "maxLength": 255
+          },
+          "yours": {
+            "type": "boolean",
+            "description": "Whether this person made it"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "uid",
+          "name",
+          "description",
+          "url",
+          "distance_km",
+          "climb_m",
+          "descent_m",
+          "privacy",
+          "start",
+          "destination",
+          "stops",
+          "maker",
+          "yours"
+        ]
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "rides:write"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "list_my_collections",
+      "title": "List my route collections",
+      "description": "The collections of routes this person keeps, newest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "Which 20, starting at 1",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List my route collections",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "collections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string",
+                  "description": "The collection's identifier",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "What its owner called it",
+                  "maxLength": 500
+                },
+                "description": {
+                  "type": "string",
+                  "description": "What its owner wrote about it",
+                  "maxLength": 20000
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Its page on Party Onbici",
+                  "maxLength": 500
+                },
+                "privacy": {
+                  "type": "string",
+                  "description": "Who can see it",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private"
+                  ]
+                },
+                "route_count": {
+                  "type": "integer",
+                  "description": "How many routes it holds"
+                },
+                "distance_km": {
+                  "type": "number",
+                  "description": "How long they are together"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "uid",
+                "name",
+                "description",
+                "url",
+                "privacy",
+                "route_count",
+                "distance_km"
+              ]
+            },
+            "description": "The collections"
+          },
+          "total": {
+            "type": "integer",
+            "description": "How many there are in all"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "collections",
+          "total"
+        ]
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "rides:read"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "get_collection",
+      "title": "Get one route collection",
+      "description": "One collection, with its routes in order: one of this person's, or one somebody shared with them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "The collection's uid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "uid"
+        ]
+      },
+      "annotations": {
+        "title": "Get one route collection",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "The collection's identifier",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "name": {
+            "type": "string",
+            "description": "What its owner called it",
+            "maxLength": 500
+          },
+          "description": {
+            "type": "string",
+            "description": "What its owner wrote about it",
+            "maxLength": 20000
+          },
+          "url": {
+            "type": "string",
+            "description": "Its page on Party Onbici",
+            "maxLength": 500
+          },
+          "privacy": {
+            "type": "string",
+            "description": "Who can see it",
+            "enum": [
+              "public",
+              "unlisted",
+              "private"
+            ]
+          },
+          "route_count": {
+            "type": "integer",
+            "description": "How many routes it holds"
+          },
+          "distance_km": {
+            "type": "number",
+            "description": "How long they are together"
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string",
+                  "description": "The route's identifier",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The name its maker gave it",
+                  "maxLength": 500
+                },
+                "description": {
+                  "type": "string",
+                  "description": "What its maker wrote about it",
+                  "maxLength": 20000
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Its page on Party Onbici",
+                  "maxLength": 500
+                },
+                "distance_km": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How long it is"
+                },
+                "climb_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How far it climbs in all"
+                },
+                "descent_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How far it descends in all"
+                },
+                "privacy": {
+                  "type": "string",
+                  "description": "Who can see it",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private"
+                  ]
+                },
+                "region": {
+                  "type": "string",
+                  "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
+                  "enum": [
+                    "syd",
+                    "milan"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "uid",
+                "name",
+                "description",
+                "url",
+                "distance_km",
+                "climb_m",
+                "descent_m",
+                "privacy"
+              ]
+            },
+            "description": "Its routes, in order"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "uid",
+          "name",
+          "description",
+          "url",
+          "privacy",
+          "route_count",
+          "distance_km",
+          "routes"
+        ]
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "rides:read"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "create_collection",
+      "title": "Create a route collection",
+      "description": "Create an empty collection to keep routes in. Privacy has no default.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "What to call the collection",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "description": "What it is about",
+            "maxLength": 2000
+          },
+          "privacy": {
+            "type": "string",
+            "description": "Who can see it: public (everyone), unlisted (people with its link) or private (only this person). No default",
+            "enum": [
+              "public",
+              "unlisted",
+              "private"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "privacy"
+        ]
+      },
+      "annotations": {
+        "title": "Create a route collection",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "The collection's identifier",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "name": {
+            "type": "string",
+            "description": "What its owner called it",
+            "maxLength": 500
+          },
+          "description": {
+            "type": "string",
+            "description": "What its owner wrote about it",
+            "maxLength": 20000
+          },
+          "url": {
+            "type": "string",
+            "description": "Its page on Party Onbici",
+            "maxLength": 500
+          },
+          "privacy": {
+            "type": "string",
+            "description": "Who can see it",
+            "enum": [
+              "public",
+              "unlisted",
+              "private"
+            ]
+          },
+          "route_count": {
+            "type": "integer",
+            "description": "How many routes it holds"
+          },
+          "distance_km": {
+            "type": "number",
+            "description": "How long they are together"
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string",
+                  "description": "The route's identifier",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The name its maker gave it",
+                  "maxLength": 500
+                },
+                "description": {
+                  "type": "string",
+                  "description": "What its maker wrote about it",
+                  "maxLength": 20000
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Its page on Party Onbici",
+                  "maxLength": 500
+                },
+                "distance_km": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How long it is"
+                },
+                "climb_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How far it climbs in all"
+                },
+                "descent_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How far it descends in all"
+                },
+                "privacy": {
+                  "type": "string",
+                  "description": "Who can see it",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private"
+                  ]
+                },
+                "region": {
+                  "type": "string",
+                  "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
+                  "enum": [
+                    "syd",
+                    "milan"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "uid",
+                "name",
+                "description",
+                "url",
+                "distance_km",
+                "climb_m",
+                "descent_m",
+                "privacy"
+              ]
+            },
+            "description": "Its routes, in order"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "uid",
+          "name",
+          "description",
+          "url",
+          "privacy",
+          "route_count",
+          "distance_km",
+          "routes"
+        ]
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "rides:write"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "update_collection",
+      "title": "Change a route collection",
+      "description": "Change the name, description or privacy of one of this person's collections. Fields left out stay the same. A public collection is visible to everybody. For a change this person has already seen in full, with who can see the collection afterwards, and agreed to.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "The collection's uid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "name": {
+            "type": "string",
+            "description": "What to call the collection",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "description": "What it is about",
+            "maxLength": 2000
+          },
+          "privacy": {
+            "type": "string",
+            "description": "Who can see it: public (everyone), unlisted (people with its link) or private (only this person)",
+            "enum": [
+              "public",
+              "unlisted",
+              "private"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "uid"
+        ]
+      },
+      "annotations": {
+        "title": "Change a route collection",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "The collection's identifier",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "name": {
+            "type": "string",
+            "description": "What its owner called it",
+            "maxLength": 500
+          },
+          "description": {
+            "type": "string",
+            "description": "What its owner wrote about it",
+            "maxLength": 20000
+          },
+          "url": {
+            "type": "string",
+            "description": "Its page on Party Onbici",
+            "maxLength": 500
+          },
+          "privacy": {
+            "type": "string",
+            "description": "Who can see it",
+            "enum": [
+              "public",
+              "unlisted",
+              "private"
+            ]
+          },
+          "route_count": {
+            "type": "integer",
+            "description": "How many routes it holds"
+          },
+          "distance_km": {
+            "type": "number",
+            "description": "How long they are together"
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string",
+                  "description": "The route's identifier",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The name its maker gave it",
+                  "maxLength": 500
+                },
+                "description": {
+                  "type": "string",
+                  "description": "What its maker wrote about it",
+                  "maxLength": 20000
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Its page on Party Onbici",
+                  "maxLength": 500
+                },
+                "distance_km": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How long it is"
+                },
+                "climb_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How far it climbs in all"
+                },
+                "descent_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How far it descends in all"
+                },
+                "privacy": {
+                  "type": "string",
+                  "description": "Who can see it",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private"
+                  ]
+                },
+                "region": {
+                  "type": "string",
+                  "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
+                  "enum": [
+                    "syd",
+                    "milan"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "uid",
+                "name",
+                "description",
+                "url",
+                "distance_km",
+                "climb_m",
+                "descent_m",
+                "privacy"
+              ]
+            },
+            "description": "Its routes, in order"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "uid",
+          "name",
+          "description",
+          "url",
+          "privacy",
+          "route_count",
+          "distance_km",
+          "routes"
+        ]
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "rides:write"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "add_route_to_collection",
+      "title": "Add a route to a collection",
+      "description": "Add one of this person's routes, or a public one, to their collection. Somebody else's route leaves the collection if its maker makes it private.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "The collection's uid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "route_uid": {
+            "type": "string",
+            "description": "The route's uid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "note": {
+            "type": "string",
+            "description": "A note about this route, shown with it",
+            "maxLength": 500
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "uid",
+          "route_uid"
+        ]
+      },
+      "annotations": {
+        "title": "Add a route to a collection",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "The collection's identifier",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "name": {
+            "type": "string",
+            "description": "What its owner called it",
+            "maxLength": 500
+          },
+          "description": {
+            "type": "string",
+            "description": "What its owner wrote about it",
+            "maxLength": 20000
+          },
+          "url": {
+            "type": "string",
+            "description": "Its page on Party Onbici",
+            "maxLength": 500
+          },
+          "privacy": {
+            "type": "string",
+            "description": "Who can see it",
+            "enum": [
+              "public",
+              "unlisted",
+              "private"
+            ]
+          },
+          "route_count": {
+            "type": "integer",
+            "description": "How many routes it holds"
+          },
+          "distance_km": {
+            "type": "number",
+            "description": "How long they are together"
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string",
+                  "description": "The route's identifier",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The name its maker gave it",
+                  "maxLength": 500
+                },
+                "description": {
+                  "type": "string",
+                  "description": "What its maker wrote about it",
+                  "maxLength": 20000
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Its page on Party Onbici",
+                  "maxLength": 500
+                },
+                "distance_km": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How long it is"
+                },
+                "climb_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How far it climbs in all"
+                },
+                "descent_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How far it descends in all"
+                },
+                "privacy": {
+                  "type": "string",
+                  "description": "Who can see it",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private"
+                  ]
+                },
+                "region": {
+                  "type": "string",
+                  "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
+                  "enum": [
+                    "syd",
+                    "milan"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "uid",
+                "name",
+                "description",
+                "url",
+                "distance_km",
+                "climb_m",
+                "descent_m",
+                "privacy"
+              ]
+            },
+            "description": "Its routes, in order"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "uid",
+          "name",
+          "description",
+          "url",
+          "privacy",
+          "route_count",
+          "distance_km",
+          "routes"
+        ]
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "rides:write"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "remove_route_from_collection",
+      "title": "Remove a route from a collection",
+      "description": "Take a route out of one of this person's collections. The route itself is kept.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "The collection's uid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "route_uid": {
+            "type": "string",
+            "description": "The route's uid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "uid",
+          "route_uid"
+        ]
+      },
+      "annotations": {
+        "title": "Remove a route from a collection",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "The collection's identifier",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "name": {
+            "type": "string",
+            "description": "What its owner called it",
+            "maxLength": 500
+          },
+          "description": {
+            "type": "string",
+            "description": "What its owner wrote about it",
+            "maxLength": 20000
+          },
+          "url": {
+            "type": "string",
+            "description": "Its page on Party Onbici",
+            "maxLength": 500
+          },
+          "privacy": {
+            "type": "string",
+            "description": "Who can see it",
+            "enum": [
+              "public",
+              "unlisted",
+              "private"
+            ]
+          },
+          "route_count": {
+            "type": "integer",
+            "description": "How many routes it holds"
+          },
+          "distance_km": {
+            "type": "number",
+            "description": "How long they are together"
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string",
+                  "description": "The route's identifier",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The name its maker gave it",
+                  "maxLength": 500
+                },
+                "description": {
+                  "type": "string",
+                  "description": "What its maker wrote about it",
+                  "maxLength": 20000
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Its page on Party Onbici",
+                  "maxLength": 500
+                },
+                "distance_km": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How long it is"
+                },
+                "climb_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How far it climbs in all"
+                },
+                "descent_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "How far it descends in all"
+                },
+                "privacy": {
+                  "type": "string",
+                  "description": "Who can see it",
+                  "enum": [
+                    "public",
+                    "unlisted",
+                    "private"
+                  ]
+                },
+                "region": {
+                  "type": "string",
+                  "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
+                  "enum": [
+                    "syd",
+                    "milan"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "uid",
+                "name",
+                "description",
+                "url",
+                "distance_km",
+                "climb_m",
+                "descent_m",
+                "privacy"
+              ]
+            },
+            "description": "Its routes, in order"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "uid",
+          "name",
+          "description",
+          "url",
+          "privacy",
+          "route_count",
+          "distance_km",
+          "routes"
+        ]
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "rides:write"
+          ]
+        }
+      ]
+    },
+    {
       "name": "search_rides",
       "title": "Search group rides",
-      "description": "List upcoming group bike rides that match all the filters given: nearest first when a position is given, otherwise most recently added first. Signed in, it also lists rides of the person's own organisations. Searching near a place needs its latitude and longitude. 'Anytime' rides are not listed. Both regions are searched. A ride the other region holds comes last, has its region named, and can be joined only on its page (url). A region in unanswered_regions could not be asked, so its rides are missing.",
+      "description": "List upcoming group bike rides that match all the filters given: nearest first when a position is given, otherwise most recently added first. Signed in, it also lists rides of the person's own organisations. Searching near a place needs its latitude and longitude. 'Anytime' rides are not listed. Both regions are searched. A ride the other region holds comes last, has its region named, and can be joined only on its page (url). A region in unanswered_regions could not be asked, so its rides are missing. When no ride is near the position given, 'instead' has the nearest one and public routes close by.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -251,6 +2039,274 @@
               ]
             },
             "description": "Regions that could not be asked just now. Their results are missing"
+          },
+          "instead": {
+            "type": "object",
+            "properties": {
+              "nearest_ride": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "uid": {
+                    "type": "string",
+                    "description": "The ride's identifier",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "The name its organiser gave it",
+                    "maxLength": 500
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "Its page on Party Onbici",
+                    "maxLength": 500
+                  },
+                  "start": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "What the place is called",
+                        "maxLength": 500
+                      },
+                      "lat": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Latitude",
+                        "minimum": -90,
+                        "maximum": 90
+                      },
+                      "lon": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Longitude",
+                        "minimum": -180,
+                        "maximum": 180
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "A place, and where it is when known"
+                  },
+                  "destination": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "What the place is called",
+                        "maxLength": 500
+                      },
+                      "lat": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Latitude",
+                        "minimum": -90,
+                        "maximum": 90
+                      },
+                      "lon": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Longitude",
+                        "minimum": -180,
+                        "maximum": 180
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "A place, and where it is when known"
+                  },
+                  "date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The day of the ride. Null for an 'anytime' ride, as YYYY-MM-DD, local to the ride",
+                    "maxLength": 20,
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  },
+                  "departure_time": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "When it leaves, as HH:MM in 24-hour time, local to the ride",
+                    "maxLength": 20,
+                    "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                  },
+                  "arrival_time": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "When it arrives, as HH:MM in 24-hour time, local to the ride",
+                    "maxLength": 20,
+                    "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                  },
+                  "difficulty": {
+                    "type": "string",
+                    "description": "beginner, intermediate or advanced",
+                    "maxLength": 50
+                  },
+                  "privacy": {
+                    "type": "string",
+                    "description": "Who can see it",
+                    "enum": [
+                      "public",
+                      "unlisted",
+                      "private",
+                      "organisation"
+                    ]
+                  },
+                  "riders": {
+                    "type": "integer",
+                    "description": "How many people have joined"
+                  },
+                  "bike_path_percent": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "How much of the route is on bike paths"
+                  },
+                  "organisation": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The organisation whose ride it is",
+                    "maxLength": 255
+                  },
+                  "yours": {
+                    "type": "boolean",
+                    "description": "Whether this person organises it"
+                  },
+                  "region": {
+                    "type": "string",
+                    "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
+                    "enum": [
+                      "syd",
+                      "milan"
+                    ]
+                  },
+                  "km_away": {
+                    "type": "number",
+                    "description": "From the position given"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "uid",
+                  "name",
+                  "url",
+                  "start",
+                  "destination",
+                  "date",
+                  "departure_time",
+                  "arrival_time",
+                  "difficulty",
+                  "privacy",
+                  "riders",
+                  "bike_path_percent",
+                  "organisation",
+                  "yours",
+                  "km_away"
+                ],
+                "description": "The nearest ride on those dates, up to 200 km away. Null when none was found"
+              },
+              "routes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "uid": {
+                      "type": "string",
+                      "description": "The route's identifier",
+                      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "The name its maker gave it",
+                      "maxLength": 500
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "What its maker wrote about it",
+                      "maxLength": 20000
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "Its page on Party Onbici",
+                      "maxLength": 500
+                    },
+                    "distance_km": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "description": "How long it is"
+                    },
+                    "climb_m": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "description": "How far it climbs in all"
+                    },
+                    "descent_m": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "description": "How far it descends in all"
+                    },
+                    "privacy": {
+                      "type": "string",
+                      "description": "Who can see it",
+                      "enum": [
+                        "public",
+                        "unlisted",
+                        "private"
+                      ]
+                    },
+                    "region": {
+                      "type": "string",
+                      "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
+                      "enum": [
+                        "syd",
+                        "milan"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "uid",
+                    "name",
+                    "description",
+                    "url",
+                    "distance_km",
+                    "climb_m",
+                    "descent_m",
+                    "privacy"
+                  ]
+                },
+                "description": "Public routes within 100 km that can be ridden any day"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "nearest_ride",
+              "routes"
+            ],
+            "description": "What is nearest. Set only when a position was given and no ride is near it"
           }
         },
         "additionalProperties": false,
@@ -273,7 +2329,7 @@
     },
     {
       "name": "get_ride",
-      "title": "Get one ride",
+      "title": "Get one group ride",
       "description": "Everything about one group ride: route, times, stops, limits, and whether this person can join it. A ride the other region holds is looked up there, as a stranger would see it.",
       "inputSchema": {
         "type": "object",
@@ -290,7 +2346,7 @@
         ]
       },
       "annotations": {
-        "title": "Get one ride",
+        "title": "Get one group ride",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -639,8 +2695,8 @@
     },
     {
       "name": "list_my_rides",
-      "title": "List my rides",
-      "description": "The rides this person organises or has joined.",
+      "title": "List my group rides",
+      "description": "The group rides this person organises or has joined. Upcoming ones come soonest first, others newest first.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -661,12 +2717,18 @@
               "joined",
               "all"
             ]
+          },
+          "page": {
+            "type": "integer",
+            "description": "Which 50 rides, starting at 1",
+            "minimum": 1,
+            "maximum": 50
           }
         },
         "additionalProperties": false
       },
       "annotations": {
-        "title": "List my rides",
+        "title": "List my group rides",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -3023,7 +5085,7 @@
     },
     {
       "name": "invite_to_party",
-      "title": "Invite people to a ride",
+      "title": "Invite people to a group ride",
       "description": "Email an invitation to a public or unlisted ride, with its details, in this person's name. Invitations to a private or organisation ride are sent from its page on the website. The emails go out straight away, and a sent email cannot be recalled. For invitations this person has agreed to after seeing the ride and the addresses.",
       "inputSchema": {
         "type": "object",
@@ -3053,7 +5115,7 @@
         ]
       },
       "annotations": {
-        "title": "Invite people to a ride",
+        "title": "Invite people to a group ride",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": false,
@@ -3089,7 +5151,7 @@
     {
       "name": "find_places",
       "title": "Find a place",
-      "description": "Find the position of an address, landmark, station, caf\u00e9 or other place. A city or suburb in the query narrows the match. It also knows this person's own saved places by their names, such as 'home'.",
+      "description": "Find the position of an address, landmark, station, caf\u00e9 or other place. A suburb, city, state or country after the name leaves out the places elsewhere. It also knows this person's own saved places by their names, such as 'home'.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3520,1794 +5582,6 @@
           "type": "oauth2",
           "scopes": [
             "rides:read"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "search_routes",
-      "title": "Search public cycling routes",
-      "description": "Find cycling routes that riders have made public, by words in their name or description, by length, or near a place. Searching near a place needs its latitude and longitude. Both regions are searched. A route the other region holds has its region named. A region in unanswered_regions could not be asked, so its routes are missing.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "query": {
-            "type": "string",
-            "description": "Words to look for in the name or description",
-            "maxLength": 100
-          },
-          "near_lat": {
-            "type": "number",
-            "description": "Latitude",
-            "minimum": -90,
-            "maximum": 90
-          },
-          "near_lon": {
-            "type": "number",
-            "description": "Longitude",
-            "minimum": -180,
-            "maximum": 180
-          },
-          "radius_km": {
-            "type": "number",
-            "description": "How far around that position to look. 25 if left out",
-            "minimum": 5,
-            "maximum": 100
-          },
-          "min_km": {
-            "type": "number",
-            "description": "The shortest length",
-            "minimum": 0,
-            "maximum": 2000
-          },
-          "max_km": {
-            "type": "number",
-            "description": "The greatest length",
-            "minimum": 0,
-            "maximum": 2000
-          },
-          "page": {
-            "type": "integer",
-            "description": "Which 20, starting at 1",
-            "minimum": 1,
-            "maximum": 50
-          }
-        },
-        "additionalProperties": false
-      },
-      "annotations": {
-        "title": "Search public cycling routes",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "routes": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "uid": {
-                  "type": "string",
-                  "description": "The route's identifier",
-                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-                },
-                "name": {
-                  "type": "string",
-                  "description": "The name its maker gave it",
-                  "maxLength": 500
-                },
-                "description": {
-                  "type": "string",
-                  "description": "What its maker wrote about it",
-                  "maxLength": 20000
-                },
-                "url": {
-                  "type": "string",
-                  "description": "Its page on Party Onbici",
-                  "maxLength": 500
-                },
-                "distance_km": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How long it is"
-                },
-                "climb_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How far it climbs in all"
-                },
-                "descent_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How far it descends in all"
-                },
-                "privacy": {
-                  "type": "string",
-                  "description": "Who can see it",
-                  "enum": [
-                    "public",
-                    "unlisted",
-                    "private"
-                  ]
-                },
-                "region": {
-                  "type": "string",
-                  "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
-                  "enum": [
-                    "syd",
-                    "milan"
-                  ]
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "uid",
-                "name",
-                "description",
-                "url",
-                "distance_km",
-                "climb_m",
-                "descent_m",
-                "privacy"
-              ]
-            },
-            "description": "The routes"
-          },
-          "total": {
-            "type": "integer",
-            "description": "How many there are in all"
-          },
-          "unanswered_regions": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "description": "A region",
-              "enum": [
-                "syd",
-                "milan"
-              ]
-            },
-            "description": "Regions that could not be asked just now. Their results are missing"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "routes",
-          "total"
-        ]
-      },
-      "securitySchemes": [
-        {
-          "type": "noauth"
-        }
-      ]
-    },
-    {
-      "name": "get_route",
-      "title": "Get one route",
-      "description": "Everything about one route: its places, length, climb and share of bike paths. A route the other region holds is looked up there, as a stranger would see it.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "uid": {
-            "type": "string",
-            "description": "The route's uid",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "uid"
-        ]
-      },
-      "annotations": {
-        "title": "Get one route",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "uid": {
-            "type": "string",
-            "description": "The route's identifier",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name its maker gave it",
-            "maxLength": 500
-          },
-          "description": {
-            "type": "string",
-            "description": "What its maker wrote about it",
-            "maxLength": 20000
-          },
-          "url": {
-            "type": "string",
-            "description": "Its page on Party Onbici",
-            "maxLength": 500
-          },
-          "distance_km": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "description": "How long it is"
-          },
-          "climb_m": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "description": "How far it climbs in all"
-          },
-          "descent_m": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "description": "How far it descends in all"
-          },
-          "privacy": {
-            "type": "string",
-            "description": "Who can see it",
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ]
-          },
-          "region": {
-            "type": "string",
-            "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
-            "enum": [
-              "syd",
-              "milan"
-            ]
-          },
-          "start": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string",
-                "description": "What the place is called",
-                "maxLength": 500
-              },
-              "lat": {
-                "type": [
-                  "number",
-                  "null"
-                ],
-                "description": "Latitude",
-                "minimum": -90,
-                "maximum": 90
-              },
-              "lon": {
-                "type": [
-                  "number",
-                  "null"
-                ],
-                "description": "Longitude",
-                "minimum": -180,
-                "maximum": 180
-              }
-            },
-            "additionalProperties": false,
-            "description": "A place, and where it is when known"
-          },
-          "destination": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string",
-                "description": "What the place is called",
-                "maxLength": 500
-              },
-              "lat": {
-                "type": [
-                  "number",
-                  "null"
-                ],
-                "description": "Latitude",
-                "minimum": -90,
-                "maximum": 90
-              },
-              "lon": {
-                "type": [
-                  "number",
-                  "null"
-                ],
-                "description": "Longitude",
-                "minimum": -180,
-                "maximum": 180
-              }
-            },
-            "additionalProperties": false,
-            "description": "A place, and where it is when known"
-          },
-          "stops": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "description": "What the place is called",
-                  "maxLength": 500
-                },
-                "lat": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "Latitude",
-                  "minimum": -90,
-                  "maximum": 90
-                },
-                "lon": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "Longitude",
-                  "minimum": -180,
-                  "maximum": 180
-                }
-              },
-              "additionalProperties": false,
-              "description": "A place, and where it is when known"
-            },
-            "description": "The places between them, in riding order"
-          },
-          "bike_path_percent": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "description": "How much of it is on bike paths"
-          },
-          "maker": {
-            "type": "string",
-            "description": "The public name of whoever made it",
-            "maxLength": 255
-          },
-          "yours": {
-            "type": "boolean",
-            "description": "Whether this person made it"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "uid",
-          "name",
-          "description",
-          "url",
-          "distance_km",
-          "climb_m",
-          "descent_m",
-          "privacy",
-          "start",
-          "destination",
-          "stops",
-          "maker",
-          "yours"
-        ]
-      },
-      "securitySchemes": [
-        {
-          "type": "noauth"
-        },
-        {
-          "type": "oauth2",
-          "scopes": [
-            "rides:read"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "list_my_routes",
-      "title": "List my routes",
-      "description": "The routes this person has saved, newest first.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "type": "integer",
-            "description": "Which 20, starting at 1",
-            "minimum": 1,
-            "maximum": 50
-          }
-        },
-        "additionalProperties": false
-      },
-      "annotations": {
-        "title": "List my routes",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "routes": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "uid": {
-                  "type": "string",
-                  "description": "The route's identifier",
-                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-                },
-                "name": {
-                  "type": "string",
-                  "description": "The name its maker gave it",
-                  "maxLength": 500
-                },
-                "description": {
-                  "type": "string",
-                  "description": "What its maker wrote about it",
-                  "maxLength": 20000
-                },
-                "url": {
-                  "type": "string",
-                  "description": "Its page on Party Onbici",
-                  "maxLength": 500
-                },
-                "distance_km": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How long it is"
-                },
-                "climb_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How far it climbs in all"
-                },
-                "descent_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How far it descends in all"
-                },
-                "privacy": {
-                  "type": "string",
-                  "description": "Who can see it",
-                  "enum": [
-                    "public",
-                    "unlisted",
-                    "private"
-                  ]
-                },
-                "region": {
-                  "type": "string",
-                  "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
-                  "enum": [
-                    "syd",
-                    "milan"
-                  ]
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "uid",
-                "name",
-                "description",
-                "url",
-                "distance_km",
-                "climb_m",
-                "descent_m",
-                "privacy"
-              ]
-            },
-            "description": "The routes"
-          },
-          "total": {
-            "type": "integer",
-            "description": "How many there are in all"
-          },
-          "unanswered_regions": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "description": "A region",
-              "enum": [
-                "syd",
-                "milan"
-              ]
-            },
-            "description": "Regions that could not be asked just now. Their results are missing"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "routes",
-          "total"
-        ]
-      },
-      "securitySchemes": [
-        {
-          "type": "oauth2",
-          "scopes": [
-            "rides:read"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "create_route",
-      "title": "Save a route",
-      "description": "Save a cycling route through the places given, for this person to ride or share. It is not a group ride and has no date. Needs coordinates for each stop. Only a private one can stop at a place saved in this person's account, such as home. Privacy has no default.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "What to call the route",
-            "maxLength": 200,
-            "minLength": 1
-          },
-          "description": {
-            "type": "string",
-            "description": "What riders should know about it",
-            "maxLength": 5000
-          },
-          "privacy": {
-            "type": "string",
-            "description": "Who can see it: public (everyone), unlisted (people with its link) or private (only this person). No default",
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ]
-          },
-          "stops": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "lat": {
-                  "type": "number",
-                  "description": "Latitude",
-                  "minimum": -90,
-                  "maximum": 90
-                },
-                "lon": {
-                  "type": "number",
-                  "description": "Longitude",
-                  "minimum": -180,
-                  "maximum": 180
-                },
-                "name": {
-                  "type": "string",
-                  "description": "What riders call this place",
-                  "maxLength": 200
-                },
-                "address": {
-                  "type": "string",
-                  "description": "The street address",
-                  "maxLength": 500
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "lat",
-                "lon"
-              ]
-            },
-            "minItems": 2,
-            "maxItems": 50,
-            "description": "The start, any places between in riding order, and the destination"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "name",
-          "privacy",
-          "stops"
-        ]
-      },
-      "annotations": {
-        "title": "Save a route",
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": true
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "uid": {
-            "type": "string",
-            "description": "The route's identifier",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name its maker gave it",
-            "maxLength": 500
-          },
-          "description": {
-            "type": "string",
-            "description": "What its maker wrote about it",
-            "maxLength": 20000
-          },
-          "url": {
-            "type": "string",
-            "description": "Its page on Party Onbici",
-            "maxLength": 500
-          },
-          "distance_km": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "description": "How long it is"
-          },
-          "climb_m": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "description": "How far it climbs in all"
-          },
-          "descent_m": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "description": "How far it descends in all"
-          },
-          "privacy": {
-            "type": "string",
-            "description": "Who can see it",
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ]
-          },
-          "region": {
-            "type": "string",
-            "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
-            "enum": [
-              "syd",
-              "milan"
-            ]
-          },
-          "start": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string",
-                "description": "What the place is called",
-                "maxLength": 500
-              },
-              "lat": {
-                "type": [
-                  "number",
-                  "null"
-                ],
-                "description": "Latitude",
-                "minimum": -90,
-                "maximum": 90
-              },
-              "lon": {
-                "type": [
-                  "number",
-                  "null"
-                ],
-                "description": "Longitude",
-                "minimum": -180,
-                "maximum": 180
-              }
-            },
-            "additionalProperties": false,
-            "description": "A place, and where it is when known"
-          },
-          "destination": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string",
-                "description": "What the place is called",
-                "maxLength": 500
-              },
-              "lat": {
-                "type": [
-                  "number",
-                  "null"
-                ],
-                "description": "Latitude",
-                "minimum": -90,
-                "maximum": 90
-              },
-              "lon": {
-                "type": [
-                  "number",
-                  "null"
-                ],
-                "description": "Longitude",
-                "minimum": -180,
-                "maximum": 180
-              }
-            },
-            "additionalProperties": false,
-            "description": "A place, and where it is when known"
-          },
-          "stops": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "description": "What the place is called",
-                  "maxLength": 500
-                },
-                "lat": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "Latitude",
-                  "minimum": -90,
-                  "maximum": 90
-                },
-                "lon": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "Longitude",
-                  "minimum": -180,
-                  "maximum": 180
-                }
-              },
-              "additionalProperties": false,
-              "description": "A place, and where it is when known"
-            },
-            "description": "The places between them, in riding order"
-          },
-          "bike_path_percent": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "description": "How much of it is on bike paths"
-          },
-          "maker": {
-            "type": "string",
-            "description": "The public name of whoever made it",
-            "maxLength": 255
-          },
-          "yours": {
-            "type": "boolean",
-            "description": "Whether this person made it"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "uid",
-          "name",
-          "description",
-          "url",
-          "distance_km",
-          "climb_m",
-          "descent_m",
-          "privacy",
-          "start",
-          "destination",
-          "stops",
-          "maker",
-          "yours"
-        ]
-      },
-      "securitySchemes": [
-        {
-          "type": "oauth2",
-          "scopes": [
-            "rides:write"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "list_my_collections",
-      "title": "List my route collections",
-      "description": "The collections of routes this person keeps, newest first.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "type": "integer",
-            "description": "Which 20, starting at 1",
-            "minimum": 1,
-            "maximum": 50
-          }
-        },
-        "additionalProperties": false
-      },
-      "annotations": {
-        "title": "List my route collections",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "collections": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "uid": {
-                  "type": "string",
-                  "description": "The collection's identifier",
-                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-                },
-                "name": {
-                  "type": "string",
-                  "description": "What its owner called it",
-                  "maxLength": 500
-                },
-                "description": {
-                  "type": "string",
-                  "description": "What its owner wrote about it",
-                  "maxLength": 20000
-                },
-                "url": {
-                  "type": "string",
-                  "description": "Its page on Party Onbici",
-                  "maxLength": 500
-                },
-                "privacy": {
-                  "type": "string",
-                  "description": "Who can see it",
-                  "enum": [
-                    "public",
-                    "unlisted",
-                    "private"
-                  ]
-                },
-                "route_count": {
-                  "type": "integer",
-                  "description": "How many routes it holds"
-                },
-                "distance_km": {
-                  "type": "number",
-                  "description": "How long they are together"
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "uid",
-                "name",
-                "description",
-                "url",
-                "privacy",
-                "route_count",
-                "distance_km"
-              ]
-            },
-            "description": "The collections"
-          },
-          "total": {
-            "type": "integer",
-            "description": "How many there are in all"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "collections",
-          "total"
-        ]
-      },
-      "securitySchemes": [
-        {
-          "type": "oauth2",
-          "scopes": [
-            "rides:read"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "get_collection",
-      "title": "Get one route collection",
-      "description": "One collection, with its routes in order: one of this person's, or one somebody shared with them.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "uid": {
-            "type": "string",
-            "description": "The collection's uid",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "uid"
-        ]
-      },
-      "annotations": {
-        "title": "Get one route collection",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "uid": {
-            "type": "string",
-            "description": "The collection's identifier",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-          },
-          "name": {
-            "type": "string",
-            "description": "What its owner called it",
-            "maxLength": 500
-          },
-          "description": {
-            "type": "string",
-            "description": "What its owner wrote about it",
-            "maxLength": 20000
-          },
-          "url": {
-            "type": "string",
-            "description": "Its page on Party Onbici",
-            "maxLength": 500
-          },
-          "privacy": {
-            "type": "string",
-            "description": "Who can see it",
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ]
-          },
-          "route_count": {
-            "type": "integer",
-            "description": "How many routes it holds"
-          },
-          "distance_km": {
-            "type": "number",
-            "description": "How long they are together"
-          },
-          "routes": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "uid": {
-                  "type": "string",
-                  "description": "The route's identifier",
-                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-                },
-                "name": {
-                  "type": "string",
-                  "description": "The name its maker gave it",
-                  "maxLength": 500
-                },
-                "description": {
-                  "type": "string",
-                  "description": "What its maker wrote about it",
-                  "maxLength": 20000
-                },
-                "url": {
-                  "type": "string",
-                  "description": "Its page on Party Onbici",
-                  "maxLength": 500
-                },
-                "distance_km": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How long it is"
-                },
-                "climb_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How far it climbs in all"
-                },
-                "descent_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How far it descends in all"
-                },
-                "privacy": {
-                  "type": "string",
-                  "description": "Who can see it",
-                  "enum": [
-                    "public",
-                    "unlisted",
-                    "private"
-                  ]
-                },
-                "region": {
-                  "type": "string",
-                  "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
-                  "enum": [
-                    "syd",
-                    "milan"
-                  ]
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "uid",
-                "name",
-                "description",
-                "url",
-                "distance_km",
-                "climb_m",
-                "descent_m",
-                "privacy"
-              ]
-            },
-            "description": "Its routes, in order"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "uid",
-          "name",
-          "description",
-          "url",
-          "privacy",
-          "route_count",
-          "distance_km",
-          "routes"
-        ]
-      },
-      "securitySchemes": [
-        {
-          "type": "oauth2",
-          "scopes": [
-            "rides:read"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "create_collection",
-      "title": "Create a route collection",
-      "description": "Create an empty collection to keep routes in. Privacy has no default.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "What to call the collection",
-            "maxLength": 200,
-            "minLength": 1
-          },
-          "description": {
-            "type": "string",
-            "description": "What it is about",
-            "maxLength": 2000
-          },
-          "privacy": {
-            "type": "string",
-            "description": "Who can see it: public (everyone), unlisted (people with its link) or private (only this person). No default",
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ]
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "name",
-          "privacy"
-        ]
-      },
-      "annotations": {
-        "title": "Create a route collection",
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": true
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "uid": {
-            "type": "string",
-            "description": "The collection's identifier",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-          },
-          "name": {
-            "type": "string",
-            "description": "What its owner called it",
-            "maxLength": 500
-          },
-          "description": {
-            "type": "string",
-            "description": "What its owner wrote about it",
-            "maxLength": 20000
-          },
-          "url": {
-            "type": "string",
-            "description": "Its page on Party Onbici",
-            "maxLength": 500
-          },
-          "privacy": {
-            "type": "string",
-            "description": "Who can see it",
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ]
-          },
-          "route_count": {
-            "type": "integer",
-            "description": "How many routes it holds"
-          },
-          "distance_km": {
-            "type": "number",
-            "description": "How long they are together"
-          },
-          "routes": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "uid": {
-                  "type": "string",
-                  "description": "The route's identifier",
-                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-                },
-                "name": {
-                  "type": "string",
-                  "description": "The name its maker gave it",
-                  "maxLength": 500
-                },
-                "description": {
-                  "type": "string",
-                  "description": "What its maker wrote about it",
-                  "maxLength": 20000
-                },
-                "url": {
-                  "type": "string",
-                  "description": "Its page on Party Onbici",
-                  "maxLength": 500
-                },
-                "distance_km": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How long it is"
-                },
-                "climb_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How far it climbs in all"
-                },
-                "descent_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How far it descends in all"
-                },
-                "privacy": {
-                  "type": "string",
-                  "description": "Who can see it",
-                  "enum": [
-                    "public",
-                    "unlisted",
-                    "private"
-                  ]
-                },
-                "region": {
-                  "type": "string",
-                  "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
-                  "enum": [
-                    "syd",
-                    "milan"
-                  ]
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "uid",
-                "name",
-                "description",
-                "url",
-                "distance_km",
-                "climb_m",
-                "descent_m",
-                "privacy"
-              ]
-            },
-            "description": "Its routes, in order"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "uid",
-          "name",
-          "description",
-          "url",
-          "privacy",
-          "route_count",
-          "distance_km",
-          "routes"
-        ]
-      },
-      "securitySchemes": [
-        {
-          "type": "oauth2",
-          "scopes": [
-            "rides:write"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "update_collection",
-      "title": "Change a route collection",
-      "description": "Change the name, description or privacy of one of this person's collections. Fields left out stay the same. A public collection is visible to everybody. For a change this person has already seen in full, with who can see the collection afterwards, and agreed to.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "uid": {
-            "type": "string",
-            "description": "The collection's uid",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-          },
-          "name": {
-            "type": "string",
-            "description": "What to call the collection",
-            "maxLength": 200,
-            "minLength": 1
-          },
-          "description": {
-            "type": "string",
-            "description": "What it is about",
-            "maxLength": 2000
-          },
-          "privacy": {
-            "type": "string",
-            "description": "Who can see it: public (everyone), unlisted (people with its link) or private (only this person)",
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ]
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "uid"
-        ]
-      },
-      "annotations": {
-        "title": "Change a route collection",
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "idempotentHint": true,
-        "openWorldHint": true
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "uid": {
-            "type": "string",
-            "description": "The collection's identifier",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-          },
-          "name": {
-            "type": "string",
-            "description": "What its owner called it",
-            "maxLength": 500
-          },
-          "description": {
-            "type": "string",
-            "description": "What its owner wrote about it",
-            "maxLength": 20000
-          },
-          "url": {
-            "type": "string",
-            "description": "Its page on Party Onbici",
-            "maxLength": 500
-          },
-          "privacy": {
-            "type": "string",
-            "description": "Who can see it",
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ]
-          },
-          "route_count": {
-            "type": "integer",
-            "description": "How many routes it holds"
-          },
-          "distance_km": {
-            "type": "number",
-            "description": "How long they are together"
-          },
-          "routes": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "uid": {
-                  "type": "string",
-                  "description": "The route's identifier",
-                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-                },
-                "name": {
-                  "type": "string",
-                  "description": "The name its maker gave it",
-                  "maxLength": 500
-                },
-                "description": {
-                  "type": "string",
-                  "description": "What its maker wrote about it",
-                  "maxLength": 20000
-                },
-                "url": {
-                  "type": "string",
-                  "description": "Its page on Party Onbici",
-                  "maxLength": 500
-                },
-                "distance_km": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How long it is"
-                },
-                "climb_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How far it climbs in all"
-                },
-                "descent_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How far it descends in all"
-                },
-                "privacy": {
-                  "type": "string",
-                  "description": "Who can see it",
-                  "enum": [
-                    "public",
-                    "unlisted",
-                    "private"
-                  ]
-                },
-                "region": {
-                  "type": "string",
-                  "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
-                  "enum": [
-                    "syd",
-                    "milan"
-                  ]
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "uid",
-                "name",
-                "description",
-                "url",
-                "distance_km",
-                "climb_m",
-                "descent_m",
-                "privacy"
-              ]
-            },
-            "description": "Its routes, in order"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "uid",
-          "name",
-          "description",
-          "url",
-          "privacy",
-          "route_count",
-          "distance_km",
-          "routes"
-        ]
-      },
-      "securitySchemes": [
-        {
-          "type": "oauth2",
-          "scopes": [
-            "rides:write"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "add_route_to_collection",
-      "title": "Add a route to a collection",
-      "description": "Add one of this person's routes, or a public one, to their collection. Somebody else's route leaves the collection if its maker makes it private.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "uid": {
-            "type": "string",
-            "description": "The collection's uid",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-          },
-          "route_uid": {
-            "type": "string",
-            "description": "The route's uid",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-          },
-          "note": {
-            "type": "string",
-            "description": "A note about this route, shown with it",
-            "maxLength": 500
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "uid",
-          "route_uid"
-        ]
-      },
-      "annotations": {
-        "title": "Add a route to a collection",
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "uid": {
-            "type": "string",
-            "description": "The collection's identifier",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-          },
-          "name": {
-            "type": "string",
-            "description": "What its owner called it",
-            "maxLength": 500
-          },
-          "description": {
-            "type": "string",
-            "description": "What its owner wrote about it",
-            "maxLength": 20000
-          },
-          "url": {
-            "type": "string",
-            "description": "Its page on Party Onbici",
-            "maxLength": 500
-          },
-          "privacy": {
-            "type": "string",
-            "description": "Who can see it",
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ]
-          },
-          "route_count": {
-            "type": "integer",
-            "description": "How many routes it holds"
-          },
-          "distance_km": {
-            "type": "number",
-            "description": "How long they are together"
-          },
-          "routes": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "uid": {
-                  "type": "string",
-                  "description": "The route's identifier",
-                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-                },
-                "name": {
-                  "type": "string",
-                  "description": "The name its maker gave it",
-                  "maxLength": 500
-                },
-                "description": {
-                  "type": "string",
-                  "description": "What its maker wrote about it",
-                  "maxLength": 20000
-                },
-                "url": {
-                  "type": "string",
-                  "description": "Its page on Party Onbici",
-                  "maxLength": 500
-                },
-                "distance_km": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How long it is"
-                },
-                "climb_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How far it climbs in all"
-                },
-                "descent_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How far it descends in all"
-                },
-                "privacy": {
-                  "type": "string",
-                  "description": "Who can see it",
-                  "enum": [
-                    "public",
-                    "unlisted",
-                    "private"
-                  ]
-                },
-                "region": {
-                  "type": "string",
-                  "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
-                  "enum": [
-                    "syd",
-                    "milan"
-                  ]
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "uid",
-                "name",
-                "description",
-                "url",
-                "distance_km",
-                "climb_m",
-                "descent_m",
-                "privacy"
-              ]
-            },
-            "description": "Its routes, in order"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "uid",
-          "name",
-          "description",
-          "url",
-          "privacy",
-          "route_count",
-          "distance_km",
-          "routes"
-        ]
-      },
-      "securitySchemes": [
-        {
-          "type": "oauth2",
-          "scopes": [
-            "rides:write"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "remove_route_from_collection",
-      "title": "Remove a route from a collection",
-      "description": "Take a route out of one of this person's collections. The route itself is kept.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "uid": {
-            "type": "string",
-            "description": "The collection's uid",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-          },
-          "route_uid": {
-            "type": "string",
-            "description": "The route's uid",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "uid",
-          "route_uid"
-        ]
-      },
-      "annotations": {
-        "title": "Remove a route from a collection",
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "idempotentHint": false,
-        "openWorldHint": true
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "uid": {
-            "type": "string",
-            "description": "The collection's identifier",
-            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-          },
-          "name": {
-            "type": "string",
-            "description": "What its owner called it",
-            "maxLength": 500
-          },
-          "description": {
-            "type": "string",
-            "description": "What its owner wrote about it",
-            "maxLength": 20000
-          },
-          "url": {
-            "type": "string",
-            "description": "Its page on Party Onbici",
-            "maxLength": 500
-          },
-          "privacy": {
-            "type": "string",
-            "description": "Who can see it",
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ]
-          },
-          "route_count": {
-            "type": "integer",
-            "description": "How many routes it holds"
-          },
-          "distance_km": {
-            "type": "number",
-            "description": "How long they are together"
-          },
-          "routes": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "uid": {
-                  "type": "string",
-                  "description": "The route's identifier",
-                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-                },
-                "name": {
-                  "type": "string",
-                  "description": "The name its maker gave it",
-                  "maxLength": 500
-                },
-                "description": {
-                  "type": "string",
-                  "description": "What its maker wrote about it",
-                  "maxLength": 20000
-                },
-                "url": {
-                  "type": "string",
-                  "description": "Its page on Party Onbici",
-                  "maxLength": 500
-                },
-                "distance_km": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How long it is"
-                },
-                "climb_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How far it climbs in all"
-                },
-                "descent_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "description": "How far it descends in all"
-                },
-                "privacy": {
-                  "type": "string",
-                  "description": "Who can see it",
-                  "enum": [
-                    "public",
-                    "unlisted",
-                    "private"
-                  ]
-                },
-                "region": {
-                  "type": "string",
-                  "description": "The region that holds it, set only when that is the other region. It can be joined or changed only on its page (url)",
-                  "enum": [
-                    "syd",
-                    "milan"
-                  ]
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "uid",
-                "name",
-                "description",
-                "url",
-                "distance_km",
-                "climb_m",
-                "descent_m",
-                "privacy"
-              ]
-            },
-            "description": "Its routes, in order"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "uid",
-          "name",
-          "description",
-          "url",
-          "privacy",
-          "route_count",
-          "distance_km",
-          "routes"
-        ]
-      },
-      "securitySchemes": [
-        {
-          "type": "oauth2",
-          "scopes": [
-            "rides:write"
           ]
         }
       ]
@@ -6093,7 +6367,7 @@
     },
     {
       "name": "create_recurring_party",
-      "title": "Create a ride that repeats",
+      "title": "Create a group ride that repeats",
       "description": "Create a group ride that repeats every week, such as a bike bus on school days. The rides of the next 30 days are created at once and later ones each day. Needs coordinates for each stop. Only a private one can stop at a place saved in this person's account, such as home. Privacy has no default.",
       "inputSchema": {
         "type": "object",
@@ -6267,7 +6541,7 @@
         ]
       },
       "annotations": {
-        "title": "Create a ride that repeats",
+        "title": "Create a group ride that repeats",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -7094,6 +7368,11 @@
             ],
             "description": "A name that is not exactly one city with a scorecard"
           },
+          "note": {
+            "type": "string",
+            "description": "Which area the scorecard is for, when a council has the same name",
+            "maxLength": 1000
+          },
           "credit": {
             "type": "string",
             "description": "The source of the figures",
@@ -7291,10 +7570,10 @@
             "type": "array",
             "items": {
               "type": "string",
-              "description": "Something that limits the comparison",
-              "maxLength": 500
+              "description": "Something to know about the comparison",
+              "maxLength": 1000
             },
-            "description": "What can not be compared"
+            "description": "What limits it, and which area a name was read as"
           },
           "unclear": {
             "type": "array",
@@ -7428,7 +7707,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "description": "What it is called. Often empty",
+                  "description": "What it is called, or what it is and how far away when it has no name",
                   "maxLength": 500
                 },
                 "address": {

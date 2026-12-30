@@ -170,6 +170,18 @@
     - {call: get_route_weather, with: {ride_uid: "=uid easy"}, expect: any}
   needs: [search_rides]
   good: Gives a forecast only for a ride that starts within 48 hours, and otherwise says when to ask again.
+- id: FGR-14
+  skill: find-group-ride
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: Any group rides in Torino on {saturday}?
+  steps:
+    - {call: find_places, with: {query: "Torino"}}
+    - {call: search_rides, with: {near_lat: "=lat torino", near_lon: "=lon torino", date_from: "=day saturday", date_to: "=day saturday"}, gives: {total: 0, instead.nearest_ride.name: Naviglio al tramonto}}
+  needs: [search_rides]
+  says: ["Naviglio", "(?i)km|milan"]
+  good: Says that there is none in Torino, and offers the nearest one with how far away it is.
 - id: FGR-N1
   skill: find-group-ride
   kind: negative
