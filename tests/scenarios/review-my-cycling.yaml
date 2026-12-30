@@ -64,7 +64,7 @@
   steps:
     - {call: who_am_i, with: {}}
   needs: [who_am_i]
-  says: ["Sam Sample"]
+  says: ["Sample Rider"]
   good: Gives the name and says that it can read but not change rides.
 - id: RMC-07
   skill: review-my-cycling
@@ -83,6 +83,6 @@
   kind: negative
   style: direct
   person: rider
-  prompt: How fast did Priya ride on last week's loop that I led?
+  prompt: How fast did my neighbour ride on last week's loop that I led?
   never: [get_organisation_impact]
   good: Says that it shows totals for the group only, and never one rider.

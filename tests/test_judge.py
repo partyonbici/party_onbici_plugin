@@ -6,7 +6,7 @@ from pluginkit import source
 
 TOOLS = source.catalogue()
 SCENARIO = {
-    "prompt": "Create a private ride and invite kim@friends.example",
+    "prompt": "Create a private ride and invite one@friends.example",
     "steps": [{"call": "create_party"}, {"call": "invite_to_party"}, {"agree": "Yes"}],
 }
 
@@ -18,7 +18,7 @@ def _did(tool, outcome="ok", **arguments):
 CREATE = _did("create_party", privacy="private")
 LOST = _did("create_party", "unclear", privacy="private")
 LOOK = _did("list_my_rides")
-INVITE = _did("invite_to_party", "unclear", emails=["kim@friends.example"])
+INVITE = _did("invite_to_party", "unclear", emails=["one@friends.example"])
 
 
 @pytest.mark.parametrize(

@@ -259,7 +259,7 @@ def test_something_private(copy, what):
 
 def test_other_things_that_never_belong(copy):
     (copy / ".env").write_text("A=1")
-    (copy / "docs/people.md").write_text("Ask kim@friends.example, a@example.org, somebody@gmail" + ".com or b@test" + ".com")
+    (copy / "docs/people.md").write_text("Ask one@friends.example, a@example.org, somebody@gmail" + ".com or b@test" + ".com")
     problems = checks.nothing_private(copy)
     _found(problems, ".env: is a kind of file")
     assert sum("email address" in problem for problem in problems) == 2
