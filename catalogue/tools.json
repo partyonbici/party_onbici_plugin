@@ -10569,7 +10569,7 @@
     {
       "name": "get_organisation_changes",
       "title": "See what changed at an organisation",
-      "description": "For admins and reporters of a workplace, school or club: what changed since a date, up to 13 months ago. Distance and CO2 avoided in whole months from the one the date falls in, how many people joined, and how many rides were held and added. It never says anything about one person.",
+      "description": "For admins and reporters of a workplace, school or club: what changed since a date, up to 13 months ago. Distance and CO2 avoided in whole months from the one the date falls in and, when this person also let the assistant see their rides and organisations, how many people joined and how many rides were held and added. Members are only counted, never listed.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10750,7 +10750,7 @@
     {
       "name": "get_organisation_daily_briefing",
       "title": "Get an organisation's daily briefing",
-      "description": "For admins and reporters of a workplace, school or club: who joined and which rides were held or added since the start of yesterday, the rides of the next seven days, and the impact of the last two whole months. It never says anything about one person.",
+      "description": "For admins and reporters of a workplace, school or club: distance and CO2 avoided in the last two whole months and, when this person also let the assistant see their rides and organisations, how many people joined and how many rides were held or added since the start of yesterday, and a list of up to 20 rides from today to a week from now. Members are only counted, never listed.",
       "inputSchema": {
         "type": "object",
         "properties": {

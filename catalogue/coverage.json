@@ -547,7 +547,7 @@
     "since"
    ]
   },
-  "fingerprint": "c7f44ff7979cb6cbbcbc986744b300be7aed533a2270ea51dc69cd4e5fa9a466",
+  "fingerprint": "5b42d953aa915d6d731c92a25edeb97e7f72b66b2a60060bc4eb7d69e7e12dc1",
   "scenarios": [
    "OCR-03",
    "OCR-07"
@@ -569,7 +569,7 @@
     "organisation_uid"
    ]
   },
-  "fingerprint": "f2edb8b82ec1b4798c00b05acb6ae5919afdb2d3e16cc2abc32d90bae84a1711",
+  "fingerprint": "780749de834acaa5feaa370fbd4e9bb473d475b18ec2700792ec86a1b8c2cbdf",
   "scenarios": [
    "OCR-02",
    "OCR-04"
