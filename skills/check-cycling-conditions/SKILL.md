@@ -1,6 +1,6 @@
 ---
 name: check-cycling-conditions
-description: Check what it is like to ride a bike at a place now or within the next 48 hours, or along a saved route or group ride, with rain, wind and gusts, temperature, sun strength, air quality, mosquitoes and official warnings, and compare departure times. Use when someone asks whether to ride, when to leave, what to wear on the bike, or what the weather will do on a ride they joined, lead or planned. Only for cycling. Not for the weather at a wedding, a garden party or anything else without a bike.
+description: Check what it is like to ride a bike at a place now or within the next 48 hours, or along a saved route or group ride, with rain, wind and gusts, temperature, sun strength, air quality, mosquitoes and official warnings, and compare departure times. Use when someone asks whether to ride, when to leave, what to wear on the bike, or what the weather will do on a ride they joined, lead or planned. Read it before answering, however short the question, because an official warning comes with a notice that has to be passed on. Only for cycling. Not for the weather at a wedding, a garden party or anything else without a bike.
 ---
 
 # Check cycling conditions
@@ -56,15 +56,24 @@ and gusts, temperature. Say which is better and what makes it better. Every time
 - **Gusts** matter more than the average wind on bridges and open paths.
 - **Light and sun.** At a place, `daylight` says whether the sun is up in that hour, and the ultraviolet index beside it
   how strong it is. The forecast along a route has neither, so say so, or check the start as a place.
-- **Warnings.** Pass on every warning with its `disclaimer`, unshortened. They cover only the hours asked for, and not
-  every country, so an empty `warnings` does not prove there is none.
+- **Warnings** cover only the hours asked for, and not every country, so an empty `warnings` does not prove there is
+  none. How to pass one on is under Answer.
 - **What is missing.** Name what is listed in `unavailable`. No air quality figure is not good air quality.
 
 ## Answer
 
 Start with a direct view of whether and when to ride, then the two or three facts behind it, anything in `watch_for`, and
-what to bring. Then warnings. Leave the decision to the person: do not say that riding is safe. If there is an official
-warning, say to follow the local authority.
+what to bring. Leave the decision to the person: do not say that riding is safe.
+
+If `warnings` has anything in it, end with a part of its own headed **Official warning**, even when you named the warning
+at the start, and even in a short answer. For each warning, write:
+
+1. Its title and area, what it says, and when it ends if that is given.
+2. Its `source`, by the name in the answer. Never name another weather service.
+3. Its `disclaimer`, all of it and word for word. In another language, translate all of it. It belongs to the warning, so
+   do not shorten it, reword it or leave it out.
+
+Then say to follow the local authority. Before you send the answer, check that each warning has its disclaimer.
 
 ## When it does not work
 
