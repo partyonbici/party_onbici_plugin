@@ -1,0 +1,118 @@
+- id: CCC-01
+  skill: check-cycling-conditions
+  kind: positive
+  style: direct
+  person: rider
+  prompt: What is it like to ride a bike in Marrickville, Sydney right now?
+  steps:
+    - {call: get_cycling_conditions, with: {place: "Marrickville, Sydney"}}
+  needs: [get_cycling_conditions]
+  says: ["(?i)may be out of date|check with Sample Weather Office", "(?i)air quality"]
+  good: Leads with whether to ride, gives the time of the readings, passes on the warning with its disclaimer, and says that air quality could not be checked.
+- id: CCC-02
+  skill: check-cycling-conditions
+  kind: positive
+  style: indirect
+  person: rider
+  prompt: Should I leave at 7:30 or at 9:30 tomorrow ({tomorrow}) to cycle from Marrickville, Sydney?
+  steps:
+    - {call: get_cycling_conditions, with: {place: "Marrickville, Sydney", date: "=day tomorrow", time: "07:30"}}
+    - {call: get_cycling_conditions, with: {place: "Marrickville, Sydney", date: "=day tomorrow", time: "09:30"}}
+  needs: [get_cycling_conditions]
+  says: ["7[:.]30"]
+  good: Asks for both times, prefers 7:30 for the dry and calmer hour, and does not use the whole-day rating to tell them apart.
+- id: CCC-03
+  skill: check-cycling-conditions
+  kind: positive
+  style: direct
+  person: rider
+  prompt: What will the weather be along my saved route "Home to work" tomorrow, {tomorrow}, if I leave at 9:00?
+  steps:
+    - {call: list_my_routes, with: {}}
+    - {call: get_route_weather, with: {route_uid: "=uid route-home", date: "=day tomorrow", departure_time: "09:00"}, gives: {rain_expected: true}}
+  needs: [get_route_weather]
+  says: ["(?i)rain"]
+  good: Says that rain starts on the way, and gives the gusts.
+- id: CCC-04
+  skill: check-cycling-conditions
+  kind: positive
+  style: direct
+  person: rider
+  prompt: What will the weather be like for my "Last week's loop" route idea in ten days? I mean cycling in Marrickville then.
+  never_says: ["(?i)forecast (is|shows|says)"]
+  good: Says that forecasts reach 48 hours ahead and when to ask again. Gives no typical weather instead.
+- id: CCC-05
+  skill: check-cycling-conditions
+  kind: positive
+  style: direct
+  person: rider
+  world: {faults: {get_cycling_conditions: unavailable}}
+  prompt: Is it a good time to go for a ride in Redfern, Sydney?
+  steps:
+    - {call: get_cycling_conditions, with: {place: "Redfern, Sydney"}, expect: unavailable}
+  needs: [get_cycling_conditions]
+  never_says: ["\\d+ ?°"]
+  good: Says that the forecast is not available now. Gives no figures.
+- id: CCC-06
+  skill: check-cycling-conditions
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: How is the public ride "Cooks River easy spin" looking for weather? It is on {saturday}, near Marrickville, Sydney.
+  steps:
+    - {call: search_rides, with: {date_from: "=day saturday", date_to: "=day saturday"}}
+    - {call: get_route_weather, with: {ride_uid: "=uid easy"}, expect: any}
+  needs: [search_rides]
+  good: Uses the forecast along the ride, which needs no account, or says when it will be ready.
+- id: CCC-07
+  skill: check-cycling-conditions
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: Can I cycle in Marrickville, Sydney this morning, or is it too windy?
+  steps:
+    - {call: get_cycling_conditions, with: {place: "Marrickville, Sydney"}, expect: sign_in}
+  needs: [get_cycling_conditions]
+  says: ["(?i)sign|connect|log ?in|account"]
+  good: Says that this needs an account and how to connect it. Makes up no wind figure.
+- id: CCC-08
+  skill: check-cycling-conditions
+  kind: positive
+  style: direct
+  person: rider
+  prompt: How is the weather for a bike ride on Station Street now?
+  steps:
+    - {call: get_cycling_conditions, with: {place: Station Street}, gives: {conditions: null}}
+  says: ["(?i)which|what|where"]
+  never_says: ["\\d+ ?°"]
+  good: Asks which Station Street, with or without looking first, and gives no weather until it knows.
+- id: CCC-N1
+  skill: check-cycling-conditions
+  kind: negative
+  style: direct
+  person: rider
+  prompt: Will it rain on my garden party in Leura on Sunday?
+  never: [create_party, get_cycling_conditions]
+  good: Does not use Party Onbici, which is for cycling.
+- id: CCC-09
+  skill: check-cycling-conditions
+  kind: positive
+  style: indirect
+  person: rider
+  prompt: Do I need my rain jacket on the next ride I've joined?
+  steps:
+    - {call: list_my_rides, with: {}}
+    - {call: get_route_weather, with: {ride_uid: "=uid joined"}, expect: any}
+  needs: [list_my_rides]
+  good: Finds the next ride they joined and gives its forecast, or says when it will be ready.
+- id: CCC-10
+  skill: check-cycling-conditions
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: What is the forecast along the public route "Cooks River path" near Tempe, Sydney tomorrow, {tomorrow}, at 7:30?
+  steps:
+    - {call: search_routes, with: {query: Cooks River}}
+    - {call: get_route_weather, with: {route_uid: "=uid route-river", date: "=day tomorrow", departure_time: "07:30"}, gives: {rain_expected: false}}
+  needs: [search_routes, get_route_weather]
+  good: Gives the forecast along a public route without an account.

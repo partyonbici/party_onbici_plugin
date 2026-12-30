@@ -1,0 +1,65 @@
+name: Validate
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source:
+    name: Skills, packages and scenarios
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install --quiet -r requirements-dev.txt
+      - name: Check the source
+        run: python scripts/plugin.py check
+      - name: Run the tests
+        run: python -m pytest tests -q
+      - name: Build both packages twice and compare them
+        run: |
+          python scripts/plugin.py build
+          mv dist first
+          python scripts/plugin.py build
+          diff -r first dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: dist/*.zip
+
+  claude:
+    name: Claude's own validator
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/plugin.py build
+      # It checks files and needs no account. An older version does not know every field.
+      - run: npx --yes @anthropic-ai/claude-code@2.1.358 plugin validate --profile directory --strict dist/claude
+
+  live-server:
+    name: The live server still has these tools
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # It asks for the public list of tools, without an account, and calls none of them.
+      - run: python3 scripts/plugin.py catalogue

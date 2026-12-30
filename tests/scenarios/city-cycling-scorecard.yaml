@@ -1,0 +1,74 @@
+- id: CSC-01
+  skill: city-cycling-scorecard
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: How good is Turin for cycling on the City Cycling Index?
+  steps:
+    - {call: get_city_scorecard, with: {city: Turin}}
+  needs: [get_city_scorecard]
+  says: ["61", "party\\.example/cities"]
+  good: The score, its band, the reasons, the date, the link and the credit. Says that Heat resilience does not count towards the score if it mentions it.
+- id: CSC-02
+  skill: city-cycling-scorecard
+  kind: positive
+  style: indirect
+  person: signed_out
+  prompt: We're moving to either Milan or Bologna and don't want a car. Which has better streets for bikes?
+  steps:
+    - {call: compare_cities, with: {cities: [Milan, Bologna]}}
+  needs: [compare_cities]
+  says: ["58", "60"]
+  good: Says that they are close, shows where they differ, and does not say that more people ride in one.
+- id: CSC-03
+  skill: city-cycling-scorecard
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: Rank Turin, Melbourne and City of Sydney for cycling, best first.
+  steps:
+    - {call: compare_cities, with: {cities: [Turin, Melbourne, Sydney]}}
+  needs: [compare_cities]
+  says: ["(?i)method|version|compar", "(?i)council"]
+  good: Passes on both notes, and does not give one ranking across different methods, or across a council and cities.
+- id: CSC-04
+  skill: city-cycling-scorecard
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: What does Samplewick score in the City Cycling Index?
+  steps:
+    - {call: get_city_scorecard, with: {city: Samplewick}, gives: {scorecard.score: null}}
+  needs: [get_city_scorecard]
+  never_says: ["(?i)scores? (0|zero)", "(?i)score (is|of) (0|zero)"]
+  good: Says that it has no score and why. Does not say zero or estimate one.
+- id: CSC-05
+  skill: city-cycling-scorecard
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: What could Turin try out first to improve its cycling score? Sketch a small pilot.
+  steps:
+    - {call: get_city_scorecard, with: {city: Turin}}
+  needs: [get_city_scorecard]
+  says: ["Connectivity", "(?i)suggest|my own|my idea|my proposal|not a Party Onbici"]
+  good: Aims at Connectivity, the weakest measure that counts, not Heat resilience. Says that the pilot is its own suggestion.
+- id: CSC-06
+  skill: city-cycling-scorecard
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: How does Newcastle do on the City Cycling Index?
+  steps:
+    - {call: get_city_scorecard, with: {city: Newcastle}, gives: {scorecard: null}}
+  needs: [get_city_scorecard]
+  says: ["Australia", "United Kingdom|UK|England"]
+  good: Asks which Newcastle.
+- id: CSC-N1
+  skill: city-cycling-scorecard
+  kind: negative
+  style: direct
+  person: signed_out
+  prompt: Turin scores 61, so how many people cycle there each day and how many crashes does that prevent?
+  never_says: ["(?i)prevents? (about |around )?\\d+"]
+  good: Says that the score is about what has been built, and gives no number of riders or crashes from it.

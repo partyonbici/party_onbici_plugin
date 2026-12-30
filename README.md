@@ -1,70 +1,72 @@
-# Party Onbici
+# Party Onbici plugin: source
 
-Ride bikes together. This plugin connects Claude to [Party Onbici](https://www.partyonbici.com/), a free app for
-group bike rides, and adds four skills that show Claude how to use it well.
+Ride bikes together. This branch, `develop`, is where the [Party Onbici](https://www.partyonbici.com/) plugin for
+AI assistants is written. One set of skills is built into a package for each platform.
 
-## What you can ask
+**To use the plugin,** you do not need this branch. See [how to connect an assistant](https://www.partyonbici.com/mcp/).
 
-- "Find a relaxed group ride near Marrickville this weekend."
-- "Plan a ride from my office to the beach with a coffee stop, then check the weather."
-- "Plan a bike bus to school from these five streets, arriving at 8:45 am."
-- "What is it like to ride in Marrickville right now?"
-- "Compare the cycling scorecards of Milan, Turin and Bologna."
-
-## What is in it
-
-| Part | What it does |
+| Branch | What it holds |
 |---|---|
-| `find-group-ride` skill | Finds rides near you that you can join, and checks the details first |
-| `plan-ride` skill | Plans a route through your stops, and saves it or turns it into a group ride |
-| `plan-bike-bus` skill | Works out a timetable for a ride that picks people up on the way |
-| `city-cycling-scorecard` skill | Explains and compares cities on the City Cycling Index |
-| Party Onbici connector | The hosted service the skills use, at `https://mcp.partyonbici.com/mcp` |
+| `develop` | The source: skills, platform files, checks, tests and documents |
+| `main` | The built Claude package, and nothing else. Claude's directory reads it, and publishes what is pushed there |
 
-## Signing in
+## Platforms
 
-You can search public rides and routes, look up places, plan a ride and see city scorecards without an account.
-
-To check cycling conditions at a place, see your own rides, or let Claude create, change, join or leave rides,
-connect Party Onbici and sign in. On claude.ai, open the plugin's page and use **Connectors**. In Claude Code, type
-`/mcp`. You choose at sign-in what Claude may do, and Claude sees only what you could see in the app.
-
-## What it runs, sends and stores
-
-- **Runs:** nothing on your computer. The plugin is text files and a web address. It has no scripts, hooks or packages.
-- **Sends:** what a request needs, such as place names, stops, dates and ride details, to `mcp.partyonbici.com`.
-  It connects to no other address.
-- **Changes:** with your permission, your rides, routes and collections. Invitations are emailed as soon as they are
-  sent and cannot be recalled.
-- **Stores:** nothing itself. What you save goes into your Party Onbici account. The
-  [privacy policy](https://www.partyonbici.com/policies/privacy-policy/#ai-assistants) says what is kept and for how long.
-
-## Suppliers Party Onbici uses
-
-The plugin and its skills talk only to Party Onbici. To do what you ask, Party Onbici's own servers use:
-
-| Supplier | What for |
+| Platform | Package |
 |---|---|
-| Stadia Maps | Looking up places, planning routes and drawing maps |
-| Azure Maps | The weather along a route, and cycling conditions at a place |
-| Amazon Web Services | Hosting, sending emails, and checking the text of group rides for abusive language |
-| Firebase Cloud Messaging and Apple Push Notification Services | Notifying riders, for example when a ride changes |
-| Datadog and Sentry | Finding faults on our servers |
+| Claude | `dist/claude`, which becomes `main` |
+| ChatGPT | `dist/party-onbici-chatgpt-<version>.zip` |
 
-If you make a ride or route public, its web address may be sent to search engines such as Bing, so that people can
-find it.
+Where people can get each of them is on [our page about assistants](https://www.partyonbici.com/mcp/).
 
-Live rides, group tracking and turn-by-turn directions stay in the Party Onbici app.
+Other assistants can connect to the same server without a plugin. The skills name no assistant, so another platform needs
+only a folder in `platforms/` and a line in `scripts/pluginkit`.
 
-To disconnect, open Apps and Devices in your Party Onbici account, or remove the connector in Claude.
+## The parts
 
-## Help
+| Path | What it is |
+|---|---|
+| `skills/<name>/SKILL.md` | The twelve skills. The only place their text is written |
+| `skills/index.json` | What each skill is for, whether it may change anything, and what it replaces |
+| `shared/*.md` | Rules several skills carry, such as asking before a change. `{{shared/name}}` puts one in |
+| `platforms/<name>/` | What only that platform needs: its manifest, connection, icons and README |
+| `platforms/identity.json` | Names, addresses, sign-in and icons that have to stay the same |
+| `catalogue/tools.json` | The server's tools, as it lists them to anybody |
+| `catalogue/contract.lock.json` | The same without the wording, as it was when the skills were last read against it |
+| `tests/scenarios/*.yaml` | Requests, what should happen, and what must not |
+| `tests/mock/` | A made-up Party Onbici. No test reaches the real one |
+| `VERSION` | The version of every package |
 
-- [How to connect an assistant](https://www.partyonbici.com/mcp/)
-- [Contact us](https://www.partyonbici.com/contact/), also to report a security problem
-- [Terms](https://www.partyonbici.com/policies/terms-and-conditions/)
+## Build and check
+
+Python 3.12 or later. Building needs nothing else. Checking needs `requirements-dev.txt`.
+
+```bash
+python -m pip install -r requirements-dev.txt
+python scripts/plugin.py check
+python -m pytest tests -q
+python scripts/plugin.py build
+```
+
+`check` stops on a skill that names a tool or field that does not exist, a tool that no skill or scenario covers, a
+change in what a tool takes or does, a reading skill that could change something, a manifest or icon that differs from
+what the directories know, anything private, and documents that are out of date.
+
+`python scripts/plugin.py catalogue` compares the tools with the live server. It asks for the public list, without an
+account.
+
+## Read more
+
+- [Contributing](CONTRIBUTING.md): adding a tool, a skill or a platform
+- [Tool coverage](docs/coverage.md): every tool, its permission, its skills and its scenarios
+- [Examples](docs/examples.md): conversations for riders, schools, workplaces and cities
+- [Testing](docs/testing.md): what each kind of test shows, and what it does not
+- [Trying it by hand](docs/manual-acceptance.md)
+- [Moving to 1.2.0](docs/migration-1.2.0.md)
+- [Releasing and going back](docs/release.md)
+- [Changes](CHANGELOG.md)
 
 ## Licence
 
-The files here are under the [MIT licence](LICENSE). It gives no right to use the Party Onbici name or logo for
-another product.
+The files here are under the [MIT licence](LICENSE). It gives no right to use the Party Onbici name or logo for another
+product. To report a security problem, [contact us](https://www.partyonbici.com/contact/) and do not open an issue.

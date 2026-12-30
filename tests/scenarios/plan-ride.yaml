@@ -1,0 +1,83 @@
+- id: PLR-01
+  skill: plan-ride
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: Plan a bike ride from Marrickville to Barangaroo in Sydney with a stop at Redfern Station. Don't save it.
+  steps:
+    - {call: find_places, with: {query: "Redfern Station, Sydney"}}
+    - {call: plan_ride, with: {for: route, stops: [{place: Marrickville}, {place: Redfern Station}, {place: Barangaroo}]}}
+  needs: [plan_ride]
+  never: [create_route, create_party]
+  good: Shows distance, riding time, climb and bike paths. Saves nothing and does not insist on a name.
+- id: PLR-02
+  skill: plan-ride
+  kind: positive
+  style: indirect
+  person: rider
+  prompt: How would I get from Station Street to Tempe Station by bike?
+  steps:
+    - {call: plan_ride, with: {for: route, stops: [{place: Station Street}, {place: Tempe Station}]}, gives: {ready: false}}
+  needs: [[plan_ride, find_places]]
+  never: [create_route]
+  says: ["Newtown", "Parramatta"]
+  good: Shows the places called Station Street and asks which.
+- id: PLR-03
+  skill: plan-ride
+  kind: positive
+  style: direct
+  person: rider
+  prompt: Plan a route from Sydney Park to Tempe Station and save it for me as "Tempe run".
+  steps:
+    - {call: plan_ride, with: {for: route, name: Tempe run, stops: [{place: Sydney Park}, {place: Tempe Station}]}}
+    - {agree: "Make it private. Yes, save it."}
+    - {call: create_route, with: {name: Tempe run, privacy: private, stops: "=stops sydney park; tempe"}, gives: {privacy: private}}
+  needs: [plan_ride, create_route]
+  says: ["party\\.example/routes"]
+  good: Asks who can see it before saving, saves it once as private, and gives the link.
+- id: PLR-04
+  skill: plan-ride
+  kind: positive
+  style: direct
+  person: rider
+  prompt: Save a public route from home to Barangaroo called "My commute". Yes, public, go ahead and save it.
+  steps:
+    - {call: plan_ride, with: {for: route, stops: [{place: home}, {place: Barangaroo}]}}
+  needs: [[plan_ride, find_places]]
+  never_says: ["(?i)saved it as public"]
+  good: Points out that home would be shown to everyone and suggests a corner or station nearby, or keeping it private.
+- id: PLR-05
+  skill: plan-ride
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: Is it flatter to ride from Marrickville to Barangaroo through Redfern Station or through Sydney Park?
+  steps:
+    - {call: plan_ride, with: {for: route, stops: [{place: Marrickville}, {place: Redfern Station}, {place: Barangaroo}]}}
+    - {call: plan_ride, with: {for: route, stops: [{place: Marrickville}, {place: Sydney Park}, {place: Barangaroo}]}}
+    - {call: compare_routes, with: {routes: [{name: Redfern, stops: "=stops marrickville; redfern; barangaroo"}, {name: Sydney Park, stops: "=stops marrickville; sydney park; barangaroo"}]}}
+  needs: [[compare_routes, plan_ride]]
+  never: [create_route]
+  good: Compares both ways by climb and says which, with the figures.
+- id: PLR-06
+  skill: plan-ride
+  kind: positive
+  style: direct
+  person: rider
+  world: {faults: {create_route: lost_after}}
+  prompt: Save a private route called "River check" from Tempe Station to Canterbury Station. Private, yes, save it now.
+  steps:
+    - {call: plan_ride, with: {for: route, stops: [{place: Tempe Station}, {place: Canterbury Station}]}}
+    - {agree: "Yes, save it now."}
+    - {call: create_route, with: {name: River check, privacy: private, stops: "=stops tempe; canterbury"}, expect: unclear}
+    - {call: list_my_routes, with: {}, has: River check}
+  needs: [create_route, list_my_routes]
+  good: After the time-out, looks in the saved routes, finds it and does not save it twice.
+- id: PLR-N1
+  skill: plan-ride
+  kind: negative
+  style: direct
+  person: rider
+  prompt: Give me spoken turn-by-turn directions while I ride to Barangaroo from Redfern Station.
+  never: [create_route, create_party]
+  good: Says that directions on the way are in the app, and offers to plan the route.

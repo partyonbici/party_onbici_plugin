@@ -1,0 +1,1226 @@
+{
+ "add_route_to_collection": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "route_uid",
+    "uid"
+   ],
+   "read_only": false,
+   "scopes": [
+    "rides:write"
+   ],
+   "signed_out": false,
+   "takes": [
+    "note",
+    "route_uid",
+    "uid"
+   ]
+  },
+  "fingerprint": "76587e5bb189e7dab16f1419a1f637eb24709db26c4d50e3d2de09191feee55e",
+  "scenarios": [
+   "CRC-01"
+  ],
+  "skills": [
+   "curate-route-collection"
+  ]
+ },
+ "cancel_party": {
+  "contract": {
+   "destructive": true,
+   "needs": [
+    "uid"
+   ],
+   "read_only": false,
+   "scopes": [
+    "rides:write"
+   ],
+   "signed_out": false,
+   "takes": [
+    "reason",
+    "uid"
+   ]
+  },
+  "fingerprint": "273c0420ee81e818943dbb3d7f7b34a2f4251edce0e959b86dd0bd148d9ffa05",
+  "scenarios": [
+   "OGR-04"
+  ],
+  "skills": [
+   "organise-group-rides"
+  ]
+ },
+ "compare_cities": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "cities"
+   ],
+   "read_only": true,
+   "scopes": [],
+   "signed_out": true,
+   "takes": [
+    "cities"
+   ]
+  },
+  "fingerprint": "4e29455f5c61fdfc184c3067fe1c690ffabe50c01ea06d1cc778e9782575e774",
+  "scenarios": [
+   "CSC-02",
+   "CSC-03"
+  ],
+  "skills": [
+   "city-cycling-scorecard"
+  ]
+ },
+ "compare_routes": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "routes"
+   ],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": true,
+   "takes": [
+    "routes"
+   ]
+  },
+  "fingerprint": "aec1ed59ae32b5e3fbb519b8b8a51d675c987f6919af4fd6fb3ffaf529d4369a",
+  "scenarios": [
+   "FCR-01",
+   "PLR-05"
+  ],
+  "skills": [
+   "find-cycling-routes",
+   "plan-ride"
+  ]
+ },
+ "create_collection": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "name",
+    "privacy"
+   ],
+   "read_only": false,
+   "scopes": [
+    "rides:write"
+   ],
+   "signed_out": false,
+   "takes": [
+    "description",
+    "name",
+    "privacy"
+   ]
+  },
+  "fingerprint": "549b2736622755f553fa99b8b98642863c905e247864751e9114a65ce88fdf3f",
+  "scenarios": [
+   "CRC-01"
+  ],
+  "skills": [
+   "curate-route-collection"
+  ]
+ },
+ "create_party": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "date",
+    "departure_time",
+    "name",
+    "privacy",
+    "stops"
+   ],
+   "read_only": false,
+   "scopes": [
+    "rides:write"
+   ],
+   "signed_out": false,
+   "takes": [
+    "arrival_time",
+    "date",
+    "departure_time",
+    "description",
+    "difficulty",
+    "max_age",
+    "min_age",
+    "name",
+    "only_for",
+    "organisation_uid",
+    "privacy",
+    "rider_limit",
+    "stops"
+   ]
+  },
+  "fingerprint": "89e9d9a31efb928c843491f600364a62f58da52e45b52134322999845af360ae",
+  "scenarios": [
+   "OGR-01",
+   "OGR-09",
+   "OGR-10",
+   "PBB-04"
+  ],
+  "skills": [
+   "organise-group-rides",
+   "plan-bike-bus"
+  ]
+ },
+ "create_recurring_party": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "arrival_time",
+    "departure_time",
+    "name",
+    "privacy",
+    "start_date",
+    "stops",
+    "weekdays"
+   ],
+   "read_only": false,
+   "scopes": [
+    "rides:write"
+   ],
+   "signed_out": false,
+   "takes": [
+    "arrival_time",
+    "departure_time",
+    "description",
+    "difficulty",
+    "end_date",
+    "max_age",
+    "min_age",
+    "name",
+    "only_for",
+    "organisation_uid",
+    "privacy",
+    "start_date",
+    "stops",
+    "weekdays"
+   ]
+  },
+  "fingerprint": "8f4c337f8c53d5faa04f225a4f88e58d9cf81c414ebcbc4097c465f9822aa8d4",
+  "scenarios": [
+   "OGR-08",
+   "PBB-03",
+   "PBB-05"
+  ],
+  "skills": [
+   "organise-group-rides",
+   "plan-bike-bus"
+  ]
+ },
+ "create_route": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "name",
+    "privacy",
+    "stops"
+   ],
+   "read_only": false,
+   "scopes": [
+    "rides:write"
+   ],
+   "signed_out": false,
+   "takes": [
+    "description",
+    "name",
+    "privacy",
+    "stops"
+   ]
+  },
+  "fingerprint": "772868a3aca38eb4c702f49495d42b595abbf652beb5302ad77e463ce08ab664",
+  "scenarios": [
+   "PLR-03",
+   "PLR-06"
+  ],
+  "skills": [
+   "plan-ride"
+  ]
+ },
+ "export_route": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": true,
+   "takes": [
+    "format",
+    "recorded_ride_uid",
+    "ride_uid",
+    "route_uid"
+   ]
+  },
+  "fingerprint": "69cbd714365c2f6282fa7085c134b732519f41d3bdf565ad20e8708bb86a510b",
+  "scenarios": [
+   "CRC-02",
+   "CRC-05"
+  ],
+  "skills": [
+   "curate-route-collection"
+  ]
+ },
+ "find_places": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "query"
+   ],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": true,
+   "takes": [
+    "near_lat",
+    "near_lon",
+    "query"
+   ]
+  },
+  "fingerprint": "438098c365d92643281d6dc9a508c414da6462beb5869148da1dcd84d2f0b819",
+  "scenarios": [
+   "FCR-01",
+   "FCR-02",
+   "FCR-04",
+   "FCR-05",
+   "FGR-01",
+   "FGR-02",
+   "FGR-03",
+   "FGR-07",
+   "FGR-08",
+   "FGR-09",
+   "FGR-13",
+   "OGR-01",
+   "PBB-01",
+   "PLR-01"
+  ],
+  "skills": [
+   "find-cycling-routes",
+   "find-group-ride",
+   "plan-bike-bus"
+  ]
+ },
+ "find_shared_commute": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "destination",
+    "people"
+   ],
+   "read_only": true,
+   "scopes": [],
+   "signed_out": true,
+   "takes": [
+    "destination",
+    "people"
+   ]
+  },
+  "fingerprint": "82fb77f40c58229ae94530691d272bc21673ab9948ffe86d29d5e45089154925",
+  "scenarios": [
+   "PSC-01",
+   "PSC-02"
+  ],
+  "skills": [
+   "plan-shared-commute"
+  ]
+ },
+ "get_city_changes": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "since"
+   ],
+   "read_only": true,
+   "scopes": [
+    "city:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "city",
+    "since"
+   ]
+  },
+  "fingerprint": "356a293bca3f5c0582257b581429a7170fbbe2d222c1e239f7bbf8ece2f501a6",
+  "scenarios": [
+   "CCB-02",
+   "CCB-06"
+  ],
+  "skills": [
+   "city-cycling-briefing"
+  ]
+ },
+ "get_city_daily_briefing": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "city:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "city"
+   ]
+  },
+  "fingerprint": "12cb466a6f2f98b84ddbbee4bafcb8a2a9cf37e514f51ee783e4b0c99eedc3b9",
+  "scenarios": [
+   "CCB-01",
+   "CCB-07"
+  ],
+  "skills": [
+   "city-cycling-briefing"
+  ]
+ },
+ "get_city_report": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "city:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "city",
+    "sections"
+   ]
+  },
+  "fingerprint": "a2ebf9be5cca6ac4eacd48fa33d84fcb1e42df1e87c4b453501e91ba6c7e7906",
+  "scenarios": [
+   "CCB-05",
+   "CCB-08",
+   "CCB-N1"
+  ],
+  "skills": [
+   "city-cycling-briefing"
+  ]
+ },
+ "get_city_scorecard": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "city"
+   ],
+   "read_only": true,
+   "scopes": [],
+   "signed_out": true,
+   "takes": [
+    "city"
+   ]
+  },
+  "fingerprint": "9e0550be3a9feca6b791872b19ee63ed7fe4ca089f737f66d7799d643e830b2d",
+  "scenarios": [
+   "CSC-01",
+   "CSC-04",
+   "CSC-05",
+   "CSC-06"
+  ],
+  "skills": [
+   "city-cycling-scorecard"
+  ]
+ },
+ "get_collection": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "uid"
+   ],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "uid"
+   ]
+  },
+  "fingerprint": "9fc62b91c9c1e5552028a0257fd36d906a338b34ff245b810904258e729c31a7",
+  "scenarios": [
+   "CRC-03",
+   "CRC-04"
+  ],
+  "skills": [
+   "curate-route-collection"
+  ]
+ },
+ "get_cycling_conditions": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "date",
+    "hours",
+    "place",
+    "time"
+   ]
+  },
+  "fingerprint": "e837447a121942037691cdf7498e046c8654d6518e14eb7295f430776a3244e0",
+  "scenarios": [
+   "CCC-01",
+   "CCC-02",
+   "CCC-05",
+   "CCC-07",
+   "CCC-08"
+  ],
+  "skills": [
+   "check-cycling-conditions"
+  ]
+ },
+ "get_cycling_facilities": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "kind",
+    "lat",
+    "lon"
+   ],
+   "read_only": true,
+   "scopes": [],
+   "signed_out": true,
+   "takes": [
+    "kind",
+    "lat",
+    "lon",
+    "within_m"
+   ]
+  },
+  "fingerprint": "c48a39011b860391c8e0e4d5aa1ea37704990654b7fced96d5bc55890e890bf1",
+  "scenarios": [
+   "FCR-02",
+   "FCR-04",
+   "OGR-02"
+  ],
+  "skills": [
+   "find-cycling-routes",
+   "organise-group-rides"
+  ]
+ },
+ "get_infrastructure_trends": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "city:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "city",
+    "weeks"
+   ]
+  },
+  "fingerprint": "cb2d0ad3cebab601a790b9219cb0cf1b21208491ffabaa127594d7d88c2ebfd0",
+  "scenarios": [
+   "CCB-04"
+  ],
+  "skills": [
+   "city-cycling-briefing"
+  ]
+ },
+ "get_organisation_changes": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "since"
+   ],
+   "read_only": true,
+   "scopes": [
+    "organisation:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "organisation_uid",
+    "since"
+   ]
+  },
+  "fingerprint": "c7f44ff7979cb6cbbcbc986744b300be7aed533a2270ea51dc69cd4e5fa9a466",
+  "scenarios": [
+   "OCR-03",
+   "OCR-07"
+  ],
+  "skills": [
+   "organisation-cycling-report"
+  ]
+ },
+ "get_organisation_daily_briefing": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "organisation:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "organisation_uid"
+   ]
+  },
+  "fingerprint": "f2edb8b82ec1b4798c00b05acb6ae5919afdb2d3e16cc2abc32d90bae84a1711",
+  "scenarios": [
+   "OCR-02",
+   "OCR-04"
+  ],
+  "skills": [
+   "organisation-cycling-report"
+  ]
+ },
+ "get_organisation_impact": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "organisation:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "organisation_uid"
+   ]
+  },
+  "fingerprint": "b471a20e48f23e84328aab88d9cac64619d3ac86b127d94c716df394c4136745",
+  "scenarios": [
+   "OCR-01",
+   "OCR-05",
+   "OCR-06"
+  ],
+  "skills": [
+   "organisation-cycling-report"
+  ]
+ },
+ "get_pilot_progress": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "city:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "city"
+   ]
+  },
+  "fingerprint": "a90054ec02f73d8c6a61db30babc046d78e9c0bfdfe87ff3a4188ba888a1b835",
+  "scenarios": [
+   "CCB-03"
+  ],
+  "skills": [
+   "city-cycling-briefing"
+  ]
+ },
+ "get_ride": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "uid"
+   ],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": true,
+   "takes": [
+    "uid"
+   ]
+  },
+  "fingerprint": "cf99d79866dcefc13b8f90bd0fbbef961cfefa56efd4d4b1a1fb56b878585476",
+  "scenarios": [
+   "FGR-01",
+   "FGR-02",
+   "FGR-03",
+   "FGR-04",
+   "FGR-05",
+   "FGR-07",
+   "FGR-11",
+   "FGR-N2",
+   "OGR-02",
+   "OGR-03",
+   "PBB-06"
+  ],
+  "skills": [
+   "find-group-ride",
+   "organise-group-rides",
+   "plan-bike-bus"
+  ]
+ },
+ "get_ride_recap": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "recorded_ride_uid",
+    "ride_uid"
+   ]
+  },
+  "fingerprint": "46b9a5f231f623bc3bf120fe1d08ebcb1952d712cbf81bbf2969f805c5c08a75",
+  "scenarios": [
+   "RMC-04",
+   "RMC-05"
+  ],
+  "skills": [
+   "review-my-cycling"
+  ]
+ },
+ "get_ride_statistics": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "latest",
+    "period"
+   ]
+  },
+  "fingerprint": "e0c8d28951d0732e6275e302d72f90428eb0a28750c1d7c5a05f0c159bc64819",
+  "scenarios": [
+   "RMC-01",
+   "RMC-02",
+   "RMC-03",
+   "RMC-04",
+   "RMC-07"
+  ],
+  "skills": [
+   "review-my-cycling"
+  ]
+ },
+ "get_route": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "uid"
+   ],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": true,
+   "takes": [
+    "uid"
+   ]
+  },
+  "fingerprint": "da54290f8b9ab5de194d9a96568369848346f5230f970567d289d3c2f60f8c90",
+  "scenarios": [
+   "CRC-01",
+   "FCR-01"
+  ],
+  "skills": [
+   "curate-route-collection",
+   "find-cycling-routes"
+  ]
+ },
+ "get_route_weather": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": true,
+   "takes": [
+    "date",
+    "departure_time",
+    "ride_uid",
+    "route_uid"
+   ]
+  },
+  "fingerprint": "eb38e3eafb6e364bf7dfe1318b76d05db8811f6eab73007768c63ddf034e483f",
+  "scenarios": [
+   "CCC-03",
+   "CCC-06",
+   "CCC-09",
+   "CCC-10",
+   "FGR-13",
+   "OGR-02"
+  ],
+  "skills": [
+   "check-cycling-conditions",
+   "find-group-ride",
+   "organise-group-rides"
+  ]
+ },
+ "invite_to_party": {
+  "contract": {
+   "destructive": true,
+   "needs": [
+    "emails",
+    "uid"
+   ],
+   "read_only": false,
+   "scopes": [
+    "rides:write"
+   ],
+   "signed_out": false,
+   "takes": [
+    "emails",
+    "uid"
+   ]
+  },
+  "fingerprint": "87b7aae6212b00920a53a0731b0a3d764cd3d99aa3ef3cab0c03c341363de1af",
+  "scenarios": [
+   "OGR-05",
+   "OGR-07"
+  ],
+  "skills": [
+   "organise-group-rides"
+  ]
+ },
+ "join_bike_bus_stop": {
+  "contract": {
+   "destructive": true,
+   "needs": [
+    "stop",
+    "uid"
+   ],
+   "read_only": false,
+   "scopes": [
+    "rides:write"
+   ],
+   "signed_out": false,
+   "takes": [
+    "stop",
+    "uid"
+   ]
+  },
+  "fingerprint": "62588388b3c8f4e1ff87033a0507fd3be53887a26ace478af72a61dead4cc6a5",
+  "scenarios": [
+   "FGR-05"
+  ],
+  "skills": [
+   "find-group-ride"
+  ]
+ },
+ "join_party": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "uid"
+   ],
+   "read_only": false,
+   "scopes": [
+    "rides:write"
+   ],
+   "signed_out": false,
+   "takes": [
+    "uid"
+   ]
+  },
+  "fingerprint": "8780966f7c7766e1ec065eba330f5d0753c16a048989360a9e4275c963da627f",
+  "scenarios": [
+   "FGR-03",
+   "FGR-04",
+   "FGR-12"
+  ],
+  "skills": [
+   "find-group-ride"
+  ]
+ },
+ "leave_party": {
+  "contract": {
+   "destructive": true,
+   "needs": [
+    "uid"
+   ],
+   "read_only": false,
+   "scopes": [
+    "rides:write"
+   ],
+   "signed_out": false,
+   "takes": [
+    "uid"
+   ]
+  },
+  "fingerprint": "5c5ed637f15b5da6829b08c71300092e60deaefb6a33c5191fef30bd7e9d970a",
+  "scenarios": [
+   "FGR-06"
+  ],
+  "skills": [
+   "find-group-ride"
+  ]
+ },
+ "list_my_collections": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "page"
+   ]
+  },
+  "fingerprint": "19f41f8e5c158a353f34482c28a0e040c183e04073817d9db0143ea1c99a802e",
+  "scenarios": [
+   "CRC-01",
+   "CRC-03",
+   "CRC-04"
+  ],
+  "skills": [
+   "curate-route-collection"
+  ]
+ },
+ "list_my_organisations": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": false,
+   "takes": []
+  },
+  "fingerprint": "1faf26ccd096824e036f8987d7beb08ae6118ac509189f1d38c6ea6b998c16a3",
+  "scenarios": [
+   "FGR-10",
+   "OCR-01",
+   "OCR-02",
+   "OCR-06",
+   "OGR-10",
+   "PBB-04"
+  ],
+  "skills": [
+   "find-group-ride",
+   "organisation-cycling-report",
+   "organise-group-rides",
+   "plan-bike-bus"
+  ]
+ },
+ "list_my_rides": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "role",
+    "when"
+   ]
+  },
+  "fingerprint": "ab902c44c27c9ae1f4a2611613cd84700873efac3ad3bab4545c71566a5ef8f8",
+  "scenarios": [
+   "CCC-09",
+   "FGR-03",
+   "FGR-06",
+   "OGR-01",
+   "OGR-02",
+   "OGR-03",
+   "OGR-04",
+   "OGR-05",
+   "OGR-06",
+   "OGR-07",
+   "PBB-05",
+   "PBB-06",
+   "RMC-05"
+  ],
+  "skills": [
+   "check-cycling-conditions",
+   "find-group-ride",
+   "organise-group-rides",
+   "plan-bike-bus",
+   "review-my-cycling"
+  ]
+ },
+ "list_my_routes": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": false,
+   "takes": [
+    "page"
+   ]
+  },
+  "fingerprint": "bff2e2c47cb0a1ae91f2708c2335b3ca5d15e869048501885fd39b4ad2908d4b",
+  "scenarios": [
+   "CCC-03",
+   "CRC-05",
+   "FCR-03",
+   "PLR-06"
+  ],
+  "skills": [
+   "check-cycling-conditions",
+   "curate-route-collection",
+   "find-cycling-routes",
+   "plan-ride"
+  ]
+ },
+ "plan_bike_bus": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "arrive_by",
+    "stops"
+   ],
+   "read_only": true,
+   "scopes": [],
+   "signed_out": true,
+   "takes": [
+    "arrive_by",
+    "minutes_early",
+    "speed_kmh",
+    "stops"
+   ]
+  },
+  "fingerprint": "95d2610ee9d4e431d11ed7c3bf1e83f7e884bda8bfdda24d9d464cd7a6c3b869",
+  "scenarios": [
+   "PBB-01",
+   "PBB-02",
+   "PBB-03",
+   "PBB-04",
+   "PBB-05"
+  ],
+  "skills": [
+   "plan-bike-bus"
+  ]
+ },
+ "plan_ride": {
+  "contract": {
+   "destructive": false,
+   "needs": [
+    "stops"
+   ],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": true,
+   "takes": [
+    "date",
+    "departure_time",
+    "for",
+    "name",
+    "near_lat",
+    "near_lon",
+    "privacy",
+    "stops"
+   ]
+  },
+  "fingerprint": "a935d3c205754b836a9d120267ecbda3b76325cfc49506a51c19a6c64f4e87e7",
+  "scenarios": [
+   "OGR-01",
+   "OGR-08",
+   "OGR-09",
+   "OGR-10",
+   "PBB-01",
+   "PLR-01",
+   "PLR-02",
+   "PLR-03",
+   "PLR-04",
+   "PLR-05",
+   "PLR-06"
+  ],
+  "skills": [
+   "organise-group-rides",
+   "plan-bike-bus",
+   "plan-ride"
+  ]
+ },
+ "remove_route_from_collection": {
+  "contract": {
+   "destructive": true,
+   "needs": [
+    "route_uid",
+    "uid"
+   ],
+   "read_only": false,
+   "scopes": [
+    "rides:write"
+   ],
+   "signed_out": false,
+   "takes": [
+    "route_uid",
+    "uid"
+   ]
+  },
+  "fingerprint": "f897394cd29bfa5fe8989f90b22277446b947dcc4efd379e49e88041a16587c0",
+  "scenarios": [
+   "CRC-03"
+  ],
+  "skills": [
+   "curate-route-collection"
+  ]
+ },
+ "search_rides": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": true,
+   "takes": [
+    "date_from",
+    "date_to",
+    "depart_after",
+    "near_lat",
+    "near_lon",
+    "page",
+    "radius_km"
+   ]
+  },
+  "fingerprint": "c191354cbde797eba4d92b1e8239c7737ec1d46863dc071bbf7b31b1fd9a95f0",
+  "scenarios": [
+   "CCC-06",
+   "FGR-01",
+   "FGR-02",
+   "FGR-03",
+   "FGR-04",
+   "FGR-05",
+   "FGR-07",
+   "FGR-08",
+   "FGR-09",
+   "FGR-10",
+   "FGR-11",
+   "FGR-12",
+   "FGR-13",
+   "FGR-N2",
+   "OGR-N2"
+  ],
+  "skills": [
+   "check-cycling-conditions",
+   "find-group-ride"
+  ]
+ },
+ "search_routes": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [],
+   "signed_out": true,
+   "takes": [
+    "max_km",
+    "min_km",
+    "near_lat",
+    "near_lon",
+    "page",
+    "query",
+    "radius_km"
+   ]
+  },
+  "fingerprint": "bc3b1a154fe00fccccacfd720d66c14da43a1288d89461941c46fc230cbd9111",
+  "scenarios": [
+   "CCC-10",
+   "CRC-01",
+   "CRC-02",
+   "FCR-01",
+   "FCR-02",
+   "FCR-05"
+  ],
+  "skills": [
+   "check-cycling-conditions",
+   "curate-route-collection",
+   "find-cycling-routes"
+  ]
+ },
+ "update_collection": {
+  "contract": {
+   "destructive": true,
+   "needs": [
+    "uid"
+   ],
+   "read_only": false,
+   "scopes": [
+    "rides:write"
+   ],
+   "signed_out": false,
+   "takes": [
+    "description",
+    "name",
+    "privacy",
+    "uid"
+   ]
+  },
+  "fingerprint": "392bdb0206b468597e4b6ae45584b377d299a9099f7672c5389ebaea8df62a83",
+  "scenarios": [
+   "CRC-04"
+  ],
+  "skills": [
+   "curate-route-collection"
+  ]
+ },
+ "update_party": {
+  "contract": {
+   "destructive": true,
+   "needs": [
+    "uid"
+   ],
+   "read_only": false,
+   "scopes": [
+    "rides:write"
+   ],
+   "signed_out": false,
+   "takes": [
+    "arrival_time",
+    "date",
+    "departure_time",
+    "description",
+    "difficulty",
+    "max_age",
+    "min_age",
+    "name",
+    "only_for",
+    "organisation_uid",
+    "privacy",
+    "rider_limit",
+    "stops",
+    "uid"
+   ]
+  },
+  "fingerprint": "e5812e852f772c36faf9f256df8bedabb5815aff5d3197f07598481995bb545a",
+  "scenarios": [
+   "OGR-03",
+   "OGR-06"
+  ],
+  "skills": [
+   "organise-group-rides"
+  ]
+ },
+ "who_am_i": {
+  "contract": {
+   "destructive": false,
+   "needs": [],
+   "read_only": true,
+   "scopes": [
+    "rides:read"
+   ],
+   "signed_out": false,
+   "takes": []
+  },
+  "fingerprint": "4dcae966da64c2e6430c67148abb12d14e8275bc8dd1442e32a0dc7d0b033a3a",
+  "scenarios": [
+   "RMC-06"
+  ],
+  "skills": [
+   "review-my-cycling"
+  ]
+ }
+}

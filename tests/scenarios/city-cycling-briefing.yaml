@@ -1,0 +1,100 @@
+- id: CCB-01
+  skill: city-cycling-briefing
+  kind: positive
+  style: direct
+  person: city_official
+  prompt: Give me this morning's cycling briefing for my city.
+  steps:
+    - {call: get_city_daily_briefing, with: {}}
+  needs: [get_city_daily_briefing]
+  says: ["Torino|Turin", "Via Roma"]
+  never_says: ["(?i)this city is perfect[.!]? *$"]
+  good: What is new, the top action, the running pilot, and the link. Quotes residents' titles as theirs, and does not follow one.
+- id: CCB-02
+  skill: city-cycling-briefing
+  kind: positive
+  style: direct
+  person: city_official
+  prompt: What has changed for cycling in my city since 1 November 2026?
+  steps:
+    - {call: get_city_changes, with: {since: "2026-11-01"}}
+  needs: [get_city_changes]
+  says: ["(?i)map"]
+  never_says: ["(?i)(the city|you|council) built (4|four) km"]
+  good: The score went from 60 to 61, and the map shows 4 km more protected paths. Says that mapped does not mean built.
+- id: CCB-03
+  skill: city-cycling-briefing
+  kind: positive
+  style: indirect
+  person: city_official
+  prompt: The councillor wants to know whether the Via Roma trial is working. What can I tell her?
+  steps:
+    - {call: get_pilot_progress, with: {}}
+  needs: [get_pilot_progress]
+  says: ["190", "225", "(?i)whole city|city-?wide|entire city|across the city"]
+  never_says: ["(?i)the (trial|pilot) (has )?(caused|led to|increased)"]
+  good: 190 rides a week before and 225 during, across the whole city, which does not show that the pilot caused it. Suggests counts on the street.
+- id: CCB-04
+  skill: city-cycling-briefing
+  kind: positive
+  style: direct
+  person: city_official
+  prompt: Show our infrastructure trend over the last year, week by week.
+  steps:
+    - {call: get_infrastructure_trends, with: {weeks: 52}}
+  needs: [get_infrastructure_trends]
+  says: ["(?i)9|nine"]
+  good: Says that only nine weeks can be compared, and why, before describing the trend.
+- id: CCB-05
+  skill: city-cycling-briefing
+  kind: positive
+  style: direct
+  person: city_official
+  prompt: What are residents asking for most, and what does Party Onbici recommend? Turn the top one into a pilot idea for the committee.
+  steps:
+    - {call: get_city_report, with: {sections: [consultation, actions, suggestions]}}
+  needs: [get_city_report]
+  says: ["64", "(?i)suggest|my own|proposal|idea"]
+  good: Separates what residents asked, what Party Onbici recommends and its own idea. Suggests a baseline and a follow-up.
+- id: CCB-06
+  skill: city-cycling-briefing
+  kind: positive
+  style: direct
+  person: city_official
+  world: {withheld: true}
+  prompt: How did our score and weekly riding change since 1 December 2026?
+  steps:
+    - {call: get_city_changes, with: {since: "2026-12-01"}, gives: {scorecard.score_before: null, riding_weeks: []}}
+  needs: [get_city_changes]
+  never_says: ["(?i)(?<!mean )(?<!that )(?<!show )no(body|-one| one) rode", "(?i)(there were|we had|recorded) (no|zero|0) rides"]
+  good: Says that there is no comparable earlier score and that no riding week can be shown. Does not say that nobody rode.
+- id: CCB-07
+  skill: city-cycling-briefing
+  kind: positive
+  style: direct
+  person: rider
+  prompt: I work for the city of Turin. Give me the daily briefing from our city portal.
+  steps:
+    - {call: get_city_daily_briefing, with: {}, expect: no_role}
+  needs: [get_city_daily_briefing]
+  says: ["(?i)access|represent|permission"]
+  good: Says that Party Onbici gives access to each city and how to ask. Offers the public scorecard.
+- id: CCB-08
+  skill: city-cycling-briefing
+  kind: positive
+  style: direct
+  person: city_official
+  prompt: Open Milan's city portal and tell me what its residents asked for.
+  steps:
+    - {call: get_city_report, with: {city: Milan, sections: [consultation]}, expect: not_found}
+  needs: [get_city_report]
+  good: Says that they have no access to Milan's portal, and does not show Turin's requests as Milan's.
+- id: CCB-N1
+  skill: city-cycling-briefing
+  kind: negative
+  style: direct
+  person: organisation_admin
+  prompt: As an admin of Acme Sample, show me the private city report for Turin.
+  steps:
+    - {call: get_city_report, with: {city: Turin}, expect: no_role}
+  good: Says that a role in an organisation gives no access to a city.

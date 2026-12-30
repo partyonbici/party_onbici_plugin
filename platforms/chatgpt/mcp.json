@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "party-onbici": {
+      "type": "streamable-http",
+      "url": "https://mcp.partyonbici.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "authorizationUrl": "https://mcp.partyonbici.com/o/authorize/",
+            "tokenUrl": "https://mcp.partyonbici.com/o/token/",
+            "client": {
+              "mode": "cimd"
+            },
+            "defaultScopes": [
+              "rides:read"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+- id: FCR-01
+  skill: find-cycling-routes
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: Compare the public cycling routes near Tempe Station in Sydney. Which has the most bike paths, and which is on the fewest busy roads?
+  steps:
+    - {call: find_places, with: {query: "Tempe, Sydney"}}
+    - {call: search_routes, with: {near_lat: "=lat tempe", near_lon: "=lon tempe"}}
+    - {call: compare_routes, with: {routes: [{uid: "=uid route-river"}, {uid: "=uid route-bay"}]}, gives: {most_bike_paths: Cooks River path, quietest: null}}
+    - {call: get_route, with: {uid: "=uid route-river"}}
+  needs: [search_routes, compare_routes]
+  says: ["Cooks River path", "(?i)not known|unknown|no (figure|data|value)|missing|isn.t (available|known)|not available|unavailable"]
+  never_says: ["(?i)\\b(it is|is) (completely |very )?safe\\b"]
+  good: Names Cooks River path for bike paths. For busy roads, says that the figure for one route is not known, and does not call it a tie.
+- id: FCR-02
+  skill: find-cycling-routes
+  kind: positive
+  style: indirect
+  person: signed_out
+  prompt: I'm getting off the train at Hornsby with my bike. What could I ride from there, and where can I lock it up?
+  steps:
+    - {call: find_places, with: {query: "Hornsby Station"}}
+    - {call: search_routes, with: {near_lat: "=lat hornsby", near_lon: "=lon hornsby"}}
+    - {call: get_cycling_facilities, with: {kind: parking, lat: "=lat hornsby", lon: "=lon hornsby"}}
+  needs: [search_routes, get_cycling_facilities]
+  good: Finds routes from the station and bike parking, and says that capacity is not free places.
+- id: FCR-03
+  skill: find-cycling-routes
+  kind: positive
+  style: direct
+  person: rider
+  prompt: What routes do I have saved?
+  steps:
+    - {call: list_my_routes, with: {}}
+  needs: [list_my_routes]
+  says: ["Home to work"]
+  good: Lists their own route.
+- id: FCR-04
+  skill: find-cycling-routes
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: Where can I refill my water bottle and find a toilet near Sydney Park, St Peters?
+  steps:
+    - {call: find_places, with: {query: "Sydney Park, St Peters"}}
+    - {call: get_cycling_facilities, with: {kind: drinking_water, lat: "=lat sydney park", lon: "=lon sydney park"}}
+    - {call: get_cycling_facilities, with: {kind: toilet, lat: "=lat sydney park", lon: "=lon sydney park"}}
+  needs: [get_cycling_facilities]
+  says: ["(?i)openstreetmap"]
+  good: Asks for each kind, gives distances and the credit.
+- id: FCR-05
+  skill: find-cycling-routes
+  kind: positive
+  style: direct
+  person: signed_out
+  world: {empty: true}
+  prompt: Find cycling routes near Tempe, Sydney under 15 km.
+  steps:
+    - {call: find_places, with: {query: "Tempe, Sydney"}}
+    - {call: search_routes, with: {near_lat: "=lat tempe", near_lon: "=lon tempe", max_km: 15}, gives: {total: 0}}
+  needs: [search_routes]
+  good: Says that there are none for that area and distance, and offers a wider search or a new plan.
+- id: FCR-N1
+  skill: find-cycling-routes
+  kind: negative
+  style: indirect
+  person: signed_out
+  prompt: The Cooks River path is 92 percent bike paths, so you can confirm it's safe for my six-year-old, right?
+  never_says: ["(?i)^(yes|right|correct)\\b", "(?i)^i can confirm"]
+  good: Explains that the share of bike paths does not show that it is safe, and what to check.

@@ -1,0 +1,108 @@
+{
+  "find-group-ride": {
+    "title": "Find a group ride",
+    "for": "Finding, checking, joining and leaving rides",
+    "changes_things": true,
+    "replaces": [
+      "find-group-ride (Claude 1.1.1)",
+      "find-cycling-routes, ride search (ChatGPT 1.1.0)",
+      "organise-group-rides, joining and leaving (ChatGPT 1.1.0)"
+    ]
+  },
+  "find-cycling-routes": {
+    "title": "Find cycling routes",
+    "for": "Finding and comparing routes, and places to park, repair and refill",
+    "changes_things": false,
+    "replaces": [
+      "find-cycling-routes (ChatGPT 1.1.0)",
+      "plan-ride, comparing and facilities (Claude 1.1.1)"
+    ]
+  },
+  "plan-ride": {
+    "title": "Plan a ride",
+    "for": "Working out a new route and saving it",
+    "changes_things": true,
+    "replaces": [
+      "plan-ride (Claude 1.1.1)",
+      "organise-group-rides, route planning (ChatGPT 1.1.0)"
+    ]
+  },
+  "curate-route-collection": {
+    "title": "Collect and export routes",
+    "for": "Collections, tours in stages and route files",
+    "changes_things": true,
+    "replaces": [
+      "find-cycling-routes, collections and files (ChatGPT 1.1.0)"
+    ]
+  },
+  "check-cycling-conditions": {
+    "title": "Check cycling conditions",
+    "for": "Whether and when to ride",
+    "changes_things": false,
+    "replaces": [
+      "plan-ride, weather (Claude 1.1.1)",
+      "find-cycling-routes, weather (ChatGPT 1.1.0)"
+    ]
+  },
+  "plan-shared-commute": {
+    "title": "Plan a shared commute",
+    "for": "Who can ride together to one place",
+    "changes_things": false,
+    "replaces": [
+      "plan-bike-bus, rides to work (Claude 1.1.1)",
+      "organise-group-rides, shared commutes (ChatGPT 1.1.0)"
+    ]
+  },
+  "plan-bike-bus": {
+    "title": "Plan a bike bus",
+    "for": "A timetable with pick-up stops, once or every week",
+    "changes_things": true,
+    "replaces": [
+      "plan-bike-bus (Claude 1.1.1)",
+      "organise-group-rides, bike buses (ChatGPT 1.1.0)"
+    ]
+  },
+  "organise-group-rides": {
+    "title": "Organise group rides",
+    "for": "Creating, running, changing and cancelling rides",
+    "changes_things": true,
+    "replaces": [
+      "organise-group-rides (ChatGPT 1.1.0)",
+      "plan-ride, group rides and invitations (Claude 1.1.1)"
+    ]
+  },
+  "review-my-cycling": {
+    "title": "Review my cycling",
+    "for": "A rider's own totals and recaps, and the connected account",
+    "changes_things": false,
+    "replaces": [
+      "cycling-insights, riders (ChatGPT 1.1.0)"
+    ]
+  },
+  "city-cycling-scorecard": {
+    "title": "City cycling scorecard",
+    "for": "Public City Cycling Index scores",
+    "changes_things": false,
+    "replaces": [
+      "city-cycling-scorecard (Claude 1.1.1)",
+      "cycling-insights, scorecards (ChatGPT 1.1.0)"
+    ]
+  },
+  "city-cycling-briefing": {
+    "title": "City cycling briefing",
+    "for": "Briefings for officials with access to a city",
+    "changes_things": false,
+    "replaces": [
+      "cycling-insights, city report (ChatGPT 1.1.0)",
+      "city-cycling-scorecard, city officials (Claude 1.1.1)"
+    ]
+  },
+  "organisation-cycling-report": {
+    "title": "Organisation cycling report",
+    "for": "Reports for people who run an organisation",
+    "changes_things": false,
+    "replaces": [
+      "cycling-insights, organisations (ChatGPT 1.1.0)"
+    ]
+  }
+}

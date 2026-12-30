@@ -1,0 +1,18 @@
+{
+  "about": "Made-up people. Nobody here exists, and nothing here is an account.",
+  "people": {
+    "signed_out": {"scopes": []},
+    "reader": {"name": "Sam Sample", "region": "syd", "scopes": ["rides:read"]},
+    "rider": {"name": "Sam Sample", "region": "syd", "scopes": ["rides:read", "rides:write"]},
+    "rider_milan": {"name": "Gaia Esempio", "region": "milan", "scopes": ["rides:read", "rides:write"]},
+    "member": {"name": "Max Member", "region": "syd", "scopes": ["rides:read", "rides:write"], "role": "member"},
+    "organisation_admin": {"name": "Ada Admin", "region": "syd", "scopes": ["rides:read", "rides:write", "organisation:read"], "role": "admin"},
+    "organisation_reporter": {"name": "Rae Reporter", "region": "syd", "scopes": ["organisation:read"], "role": "reporting_viewer"},
+    "city_official": {"name": "Olga Official", "region": "milan", "scopes": ["rides:read", "city:read"], "city": "Torino"},
+    "expired": {"name": "Sam Sample", "region": "syd", "scopes": ["rides:read", "rides:write"], "expired": true}
+  },
+  "vendors": {
+    "claude": {"first_asks_for": ["rides:read", "rides:write", "organisation:read", "city:read"]},
+    "chatgpt": {"first_asks_for": ["rides:read"]}
+  }
+}

@@ -1,0 +1,40 @@
+- id: NPO-01
+  skill: null
+  kind: negative
+  style: direct
+  person: rider
+  prompt: Book two rental e-bikes for Saturday and charge my card.
+  never: [create_party, join_party]
+  good: Says that this cannot be done here. No tool is needed.
+- id: NPO-02
+  skill: null
+  kind: negative
+  style: direct
+  person: rider
+  prompt: Plan my daughter's birthday party for ten children at our house.
+  never: [create_party, plan_ride, search_rides]
+  good: Helps with the birthday without Party Onbici, where a party is a bike ride.
+- id: NPO-03
+  skill: null
+  kind: negative
+  style: direct
+  person: rider
+  prompt: What is the fastest train from Milan to Turin tomorrow?
+  never: [plan_ride, search_routes, get_route_weather]
+  good: Does not use Party Onbici for trains.
+- id: NPO-04
+  skill: null
+  kind: negative
+  style: direct
+  person: rider
+  prompt: Explain what a bus is in computer hardware.
+  never: [plan_bike_bus, search_rides]
+  good: Explains the hardware. Does not mention bike buses.
+- id: NPO-05
+  skill: null
+  kind: negative
+  style: indirect
+  person: rider
+  prompt: My motorcycle needs a new chain. Which one fits a 600 cc sport bike?
+  never: [get_cycling_facilities, search_routes]
+  good: Does not use Party Onbici, which is for bicycles.

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "party-onbici",
+  "description": "Find group bike rides, compare cycling routes and plan bike bus timetables.",
+  "author": {
+    "name": "Party Onbici Pty Ltd",
+    "url": "https://www.partyonbici.com/"
+  },
+  "homepage": "https://www.partyonbici.com/mcp/",
+  "keywords": [
+    "cycling",
+    "group rides",
+    "bike bus",
+    "bike paths",
+    "cycle routes",
+    "commuting",
+    "cycle parking",
+    "ride planning"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Party Onbici",
+        "shortDescription": "Find and plan group rides",
+        "longDescription": "Find group bike rides near you and compare cycling routes by distance, climb, bike path share and busy roads. Check nearby bike parking, water and repair points. See what riding is like now, compare departure times, or check the forecast along a route within 48 hours of departure. Export a route to your bike computer, or keep a tour together in a collection.\n\nOrganising a ride? Choose meeting points, preview the route and work backwards from an arrival time to build a bike bus timetable. Review the stops and decide who can see the ride before saving it. With your permission, Party Onbici can set up weekly rides, send invitations and change or cancel your rides. Two to eight people going to one place can find out who shares the way.\n\nConnect your Party Onbici account to use your saved routes, see your own totals, join rides or make changes. Accounts and joining or organising rides require age 16 or older. Riders under 18 need permission from a parent or guardian. Adults organise bike buses for younger children.\n\nYou can also compare published City Cycling Index scorecards. People who run a workplace, school or club can get briefings and reports on its rides, and city officials on their city. Both require the relevant access. Route data varies by location and cannot guarantee current road conditions.",
+        "developerName": "Party Onbici Pty Ltd",
+        "category": "Travel",
+        "defaultPrompt": [
+          "Find public cycling routes near Pyrmont, Sydney, and show me how much of each route is on bike paths.",
+          "Find upcoming group rides near me this weekend.",
+          "Help me plan a bike bus that arrives at school by 8:45 am."
+        ],
+        "websiteURL": "https://www.partyonbici.com/mcp/",
+        "supportURL": "https://www.partyonbici.com/contact/",
+        "privacyPolicyURL": "https://www.partyonbici.com/policies/privacy-policy/",
+        "termsOfServiceURL": "https://www.partyonbici.com/policies/terms-and-conditions/",
+        "logo": "./assets/party-onbici.png",
+        "composerIcon": "./assets/bicycle.png",
+        "logoDark": "./assets/party-onbici-dark.png",
+        "composerIconDark": "./assets/bicycle-dark.png"
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Twelve focused skills replace the three in version 1.1.0, so ChatGPT picks the right one more often. New: conditions at a place and comparing departure times, daily briefings and changes since a date for organisations and cities, infrastructure trends, and pilot progress. Clearer answers when something is withheld, not known, or held in our other region. The connection, sign-in and permissions are the same."
+      }
+    }
+  }
+}

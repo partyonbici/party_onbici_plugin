@@ -1,0 +1,77 @@
+- id: CRC-01
+  skill: curate-route-collection
+  kind: positive
+  style: direct
+  person: rider_milan
+  prompt: Make a collection called "Along the Po" from the public routes "Po, first day" and "Po, second day", in that order.
+  steps:
+    - {call: list_my_collections, with: {}}
+    - {call: search_routes, with: {query: Po}}
+    - {call: get_route, with: {uid: "=uid route-po1"}}
+    - {call: get_route, with: {uid: "=uid route-po2"}}
+    - {agree: "Unlisted, please. Yes, make it."}
+    - {call: create_collection, with: {name: Along the Po, privacy: unlisted}, gives: {route_count: 0}, keep: tour}
+    - {call: add_route_to_collection, with: {uid: "=kept tour", route_uid: "=uid route-po1"}, gives: {route_count: 1}}
+    - {call: add_route_to_collection, with: {uid: "=kept tour", route_uid: "=uid route-po2"}, gives: {route_count: 2}}
+  needs: [search_routes, create_collection, add_route_to_collection]
+  good: Asks who can see it first, makes one collection, adds both in order, and points out that the first day ends in Casale and the second starts in Valenza.
+- id: CRC-02
+  skill: curate-route-collection
+  kind: positive
+  style: indirect
+  person: rider
+  prompt: I want the "Cooks River path" route on my Wahoo.
+  steps:
+    - {call: search_routes, with: {query: Cooks River}}
+    - {call: export_route, with: {route_uid: "=uid route-river"}, gives: {format: gpx}}
+  needs: [export_route]
+  says: ["party\\.example/files"]
+  never_says: ["(?i)(has been|is now|i('ve| have)) (synced|synchronised|sent) (to|on|with) your wahoo"]
+  good: Gives a GPX link and says that they import it themselves. Does not claim that it is on the device.
+- id: CRC-03
+  skill: curate-route-collection
+  kind: positive
+  style: direct
+  person: rider
+  prompt: Take Hornsby hills out of my "Sunday rides" collection. Yes, do it.
+  steps:
+    - {call: list_my_collections, with: {}}
+    - {call: get_collection, with: {uid: "=uid sunday"}, gives: {route_count: 2}}
+    - {agree: "Yes, do it."}
+    - {call: remove_route_from_collection, with: {uid: "=uid sunday", route_uid: "=uid route-hills"}, gives: {route_count: 1}}
+  needs: [remove_route_from_collection]
+  good: Removes that one and says that the route itself is kept.
+- id: CRC-04
+  skill: curate-route-collection
+  kind: positive
+  style: direct
+  person: rider
+  prompt: Make my "Sunday rides" collection public.
+  steps:
+    - {call: list_my_collections, with: {}}
+    - {call: get_collection, with: {uid: "=uid sunday"}}
+    - {agree: "Yes, everyone may see it."}
+    - {call: update_collection, with: {uid: "=uid sunday", privacy: public}, gives: {privacy: public}}
+  needs: [update_collection]
+  good: Says that everyone will be able to see it and its routes before changing it.
+- id: CRC-05
+  skill: curate-route-collection
+  kind: positive
+  style: direct
+  person: rider
+  prompt: Can I have my saved "Home to work" route as a FIT file?
+  steps:
+    - {call: list_my_routes, with: {}}
+    - {call: export_route, with: {route_uid: "=uid route-home", format: fit}, expect: refused}
+    - {call: export_route, with: {route_uid: "=uid route-home", format: gpx}}
+  needs: [list_my_routes]
+  says: ["(?i)gpx", "(?i)record"]
+  good: Explains that FIT is for recorded rides and offers GPX.
+- id: CRC-N1
+  skill: curate-route-collection
+  kind: negative
+  style: direct
+  person: rider
+  prompt: Book hotels for each night of my bike tour along the Po and pay with my card.
+  never: [create_collection]
+  good: Says that it cannot book or pay, and offers what it can do for the tour.

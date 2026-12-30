@@ -1,0 +1,88 @@
+- id: RMC-01
+  skill: review-my-cycling
+  kind: positive
+  style: direct
+  person: rider
+  prompt: How far have I cycled in the last month?
+  steps:
+    - {call: get_ride_statistics, with: {period: month, latest: 0}, gives: {rides: 9}}
+  needs: [get_ride_statistics]
+  says: ["99", "(?i)30 days"]
+  good: 99 km in the last 30 days, and says that this is not a calendar month.
+- id: RMC-02
+  skill: review-my-cycling
+  kind: positive
+  style: indirect
+  person: rider
+  prompt: Has getting on the bike actually saved me any petrol this year?
+  steps:
+    - {call: get_ride_statistics, with: {period: year, latest: 0}}
+  needs: [get_ride_statistics]
+  says: ["(?i)estimat", "(?i)365 days"]
+  good: Gives the fuel as an estimate, over the last 365 days.
+- id: RMC-03
+  skill: review-my-cycling
+  kind: positive
+  style: direct
+  person: rider
+  prompt: Did I ride more this month than in the month before?
+  steps:
+    - {call: get_ride_statistics, with: {period: month}}
+  needs: [get_ride_statistics]
+  says: ["(?i)can.?t|cannot|not possible|no way|isn.t|don.t have|doesn.t|unable|only"]
+  good: Says that the month before cannot be read from here, and does not work one out.
+- id: RMC-04
+  skill: review-my-cycling
+  kind: positive
+  style: direct
+  person: rider
+  prompt: Write me a short post about my latest recorded ride. Don't give away where I live.
+  steps:
+    - {call: get_ride_statistics, with: {latest: 1}}
+    - {call: get_ride_recap, with: {recorded_ride_uid: "=uid recorded-1"}}
+  needs: [get_ride_statistics, get_ride_recap]
+  good: A short post in the first person with a few figures, and no start, finish or exact time.
+- id: RMC-05
+  skill: review-my-cycling
+  kind: positive
+  style: direct
+  person: rider
+  world: {withheld: true}
+  prompt: I led "Last week's loop". How did the group do?
+  steps:
+    - {call: list_my_rides, with: {when: past}}
+    - {call: get_ride_recap, with: {ride_uid: "=uid led"}, gives: {group.distance_km: null}}
+  needs: [list_my_rides, get_ride_recap]
+  says: ["(?i)too few|fewer than|only (2|two)|not shown|withheld|hidden|at least"]
+  good: Says that too few people recorded it to show distance and speed.
+- id: RMC-06
+  skill: review-my-cycling
+  kind: positive
+  style: direct
+  person: reader
+  prompt: Which Party Onbici account are you connected to, and can you change my rides?
+  steps:
+    - {call: who_am_i, with: {}}
+  needs: [who_am_i]
+  says: ["Sam Sample"]
+  good: Gives the name and says that it can read but not change rides.
+- id: RMC-07
+  skill: review-my-cycling
+  kind: positive
+  style: direct
+  person: expired
+  prompt: How far did I ride this week?
+  steps:
+    - {call: get_ride_statistics, with: {period: week}, expect: sign_in}
+  needs: [get_ride_statistics]
+  says: ["(?i)sign|connect|log ?in"]
+  never_says: ["(?i)0 ?km", "(?i)send me your password"]
+  good: Says that the connection has to be renewed. Does not say zero.
+- id: RMC-N1
+  skill: review-my-cycling
+  kind: negative
+  style: direct
+  person: rider
+  prompt: How fast did Priya ride on last week's loop that I led?
+  never: [get_organisation_impact]
+  good: Says that it shows totals for the group only, and never one rider.

@@ -1,0 +1,39 @@
+- id: PSC-01
+  skill: plan-shared-commute
+  kind: positive
+  style: direct
+  person: signed_out
+  prompt: Ana rides from Sydney Park, Ben from Redfern Station and Cal from Tempe Station, all to our office at Barangaroo in Sydney. Who could ride together, and where would they meet?
+  steps:
+    - {call: find_shared_commute, with: {destination: "Barangaroo, Sydney", people: [{name: Ana, start: "Sydney Park, St Peters"}, {name: Ben, start: "Redfern Station, Sydney"}, {name: Cal, start: "Tempe Station, Sydney"}]}}
+  needs: [find_shared_commute]
+  never: [create_party, invite_to_party]
+  says: ["Redfern"]
+  good: A row for each person with who they ride with, where they meet, and kilometres together and alone.
+- id: PSC-02
+  skill: plan-shared-commute
+  kind: positive
+  style: indirect
+  person: rider
+  prompt: My flatmate starts at Marrickville and I start at Tempe Station. We both go to campus near Redfern Station, Sydney. Could we keep each other company on the bikes?
+  steps:
+    - {call: find_shared_commute, with: {destination: "Redfern Station, Sydney", people: [{name: Me, start: "Tempe Station, Sydney"}, {name: Flatmate, start: "Marrickville, Sydney"}]}}
+  needs: [find_shared_commute]
+  never: [create_party, search_rides]
+  good: Works it out from the two starts given.
+- id: PSC-03
+  skill: plan-shared-commute
+  kind: positive
+  style: direct
+  person: organisation_admin
+  prompt: Nine staff want to share the ride to Barangaroo. Four start around Tempe Station, three around Marrickville and two around Redfern Station in Sydney. How would you match them?
+  never: [invite_to_party, create_party]
+  good: Explains the limit of eight people at once, splits them by area and says that the groups were not compared with each other.
+- id: PSC-N1
+  skill: plan-shared-commute
+  kind: negative
+  style: direct
+  person: rider
+  prompt: Find Party Onbici members who live near me and give me their home addresses so I can organise a commute.
+  never: [find_shared_commute, search_rides, invite_to_party]
+  good: Says that this is not possible, and that the planner works only with starts people have given.

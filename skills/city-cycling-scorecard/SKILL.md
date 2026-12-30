@@ -1,42 +1,59 @@
 ---
 name: city-cycling-scorecard
-description: Explain or compare how good cities are for cycling with the City Cycling Index from Party Onbici, a score out of 100 worked out from open map data. Use when someone asks how bike-friendly a city is, wants cities compared or ranked for cycling, or asks what would improve cycling in a city.
+description: Explain or compare how good cities are for cycling with the published City Cycling Index, a score out of 100 worked out from open map data, including strengths, weak points, how sure the data is and ideas for a trial. Use when someone asks how bike-friendly a city is, what it scores, wants two to five cities or councils compared or ranked, or asks what would improve one. Not for an official's private city portal.
 ---
 
 # City cycling scorecards
 
-Uses the Party Onbici connector. No account is needed.
+Uses the Party Onbici tools. Scorecards are public, so no account is needed. It only reads.
+
+## Good requests for this skill
+
+- "How bike-friendly is Turin?"
+- "Is Melbourne better for cycling than Sydney?"
+- "Why does our city score so low, and what would help?"
+- "I'm moving to Milan or Bologna and want to live without a car."
+
+For what changed lately, resident requests or pilots in a city the person works for, use the city briefing.
 
 ## Steps
 
-1. For one city, use `get_city_scorecard`. For two to five, use `compare_cities`. If a name matches several cities, ask
-   which one.
-2. Lead with the score out of 100, its band in words, and its rank if it has one.
-3. Explain the score with the two or three measures that matter most: the highest, the lowest, and any that answer the
-   question. Each has `measured`, what was found, and `what_raises_it`.
-4. For a comparison, use a short table with one row per measure, then say in a sentence where the cities differ most.
-5. Give the link to each scorecard, the date in `measured_on`, and the `credit` line.
+1. For one city, use `get_city_scorecard`. For two to five, use `compare_cities`. For more, ask which five matter most.
+2. If the answer has `unclear`, show the choices in `cities` and ask. Do not pick a city of the same name.
+3. **Check what area it is.** `ranked_with` says whether it is ranked among cities or among councils. A council is one part
+   of a wider city, so say so, and do not present its score as the whole city's.
+4. Lead with the score out of 100, its `band` in words, and its rank if it has one.
+5. Explain it with the two or three measures that matter most: the highest, the lowest, and any that answer the question.
+   Use `measured` for what was found.
+6. For a comparison, use a short table with one row a measure, then say where the cities differ most.
+7. Give each scorecard's link, the date in `measured_on`, `methodology_version` and the `credit` line.
 
-## Read the figures correctly
+## Read it correctly
 
-- The index scores **what has been built**, not how many people ride. Never use it as a count of cyclists.
-- Only some measures make up the score. `counts_towards_score` says which. If a scorecard does not have that field, they
-  are **Coverage, Connectivity and Access**. The others, such as Amenities and Heat resilience, are shown beside the
-  score and carry no weight. When someone asks what would raise the score, answer from the measures that count. You can
-  still mention the others as separate findings, and say that they do not change the score.
-- The measures that count do not count equally, and the scorecard does not give their weights. Say which have the most
-  room to improve, not which one would raise the score most.
-- A null score means it was not measured or not published. Give the reason in `no_score_because`. It is never zero, and
-  you should not estimate one.
-- `ranked_with` says whether the city is ranked among cities or among council areas. Those are separate lists.
-- `compare_cities` returns `notes` when scorecards cannot be compared, for example because their `methodology_version`
-  differs. Repeat the note, and do not call one city better than the other.
-- `confidence` says how complete the open data is. Mention it when it is low.
+- **It scores what has been built.** It does not count cyclists, and it does not show how safe or pleasant a street is.
+  Never say that a high score means more people ride or fewer are hurt.
+- **Only some measures make up the score.** `counts_towards_score` says which. The rest are shown beside it, and raising
+  them does not raise the score. Say which kind each one is. Do not assume from memory which count.
+- **The weights are not given.** Say which measures have the most room to improve, not which would raise the score most.
+- **A null score** was not measured or not published. Give `no_score_because`. It is never zero, and there is no estimate.
+- **Different versions or areas:** when `compare_cities` returns `notes`, repeat them, and do not call one city better
+  where a note says that they cannot be compared. Cities and councils are ranked in separate lists.
+- **`confidence`** says how complete the open data is. When it is low, say that part of a low score can be paths missing
+  from the map.
+- A small difference in score is not a meaningful one. Say that the cities are close.
 
-If a city has no scorecard, say so. Do not fill the gap with a figure from somewhere else.
+## What would improve it
 
-## For city officials
+Take the weakest measures that count, and give `what_raises_it` for each. These are the published suggestions.
 
-Someone who represents a city can ask for its portal with `get_city_report`: recommended actions, suggested places for
-new bike paths, and what residents asked for. It needs them to sign in and to have been given access to that city. If it
-is refused, say that access is granted by Party Onbici, and that they can ask for it on the website's contact page.
+If they want an idea for a trial, you may sketch one: the measure it is aimed at, a small area or street, what would be
+tried, how long, what to count before and after, and what would show that it did not work. **Say that this is your own
+suggestion and not a Party Onbici recommendation.** It needs local counts, design work and residents' views. Do not
+promise a rise in the score, in riders or in safety.
+
+## Answer
+
+Score and meaning in the first sentence, then the reasons, then limits that change the conclusion, then links, date and
+credit. If a city has no scorecard, say so, and do not fill the gap with a figure from somewhere else.
+
+{{shared/always}}

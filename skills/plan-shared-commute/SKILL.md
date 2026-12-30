@@ -1,0 +1,58 @@
+---
+name: plan-shared-commute
+description: Work out who can cycle together to the same workplace, campus or event, for two to eight people whose starting places are given, with where they could meet and how far each rides alone. Use when colleagues, students, flatmates or friends want to share the ride in, or a workplace wants to match people or start a cycling buddy scheme. Not for finding strangers, and not for a timetable with set pick-up stops.
+---
+
+# Plan a shared commute
+
+Uses the Party Onbici tools. It needs no account and saves nothing.
+
+## Good requests for this skill
+
+- "Three of us cycle to the same office from different suburbs. Can we ride together?"
+- "Who on my team could buddy up for the ride in?"
+- "We're all going to campus for nine. Where should we meet?"
+
+## What you need
+
+- **Needed:** one destination, and for each of two to eight people a name or nickname and a starting place.
+- **Not needed:** a street number. A corner, a station, a park or a suburb is precise enough, and better.
+
+Ask the person to use nicknames, and to give only the starts of people who are happy to share them. If they paste full
+home addresses, use the nearest corner or station instead, and do not repeat the address back.
+
+## Steps
+
+1. Check that everybody goes to the same place, and add the city or suburb to each start and to the destination.
+2. Use `find_shared_commute` with `destination` and `people`.
+3. If a start could be several places, ask which.
+4. Show the result.
+
+With more than eight people, split them by side of town and run each group. Say that people in different groups were not
+compared.
+
+## Answer
+
+A table with one row a person: who they ride with (`rides_with`), where they meet (`meet_at`), kilometres together
+(`together_km`) and alone (`alone_km`). Then one sentence on the best match, and one on anyone who shares little of the
+way.
+
+- If `rides_with` is empty, say that nobody shares enough of the way. Do not stretch it.
+- Suggest meeting at a public place near `meet_at`: a station, a park entrance or a café.
+- The distances are worked out from the map. They are not anyone's recorded rides.
+- Do not say that a meeting point or a road is safe.
+
+## For a workplace
+
+A buddy scheme can start with people who already know each other. Suggest that the workplace asks for volunteers, collects
+a nearby corner rather than a home address, and lets each person see their own match only. If several people come from the
+same side, a bike bus with set stops and times may suit them better: offer to work one out from the meeting points.
+
+## What it cannot do
+
+- It never looks up Party Onbici riders. It uses only what is given here. If someone asks who lives near them, or for a
+  colleague's address, say that this is not possible and why.
+- It does not create a ride, invite anyone or tell the people named. Those are separate steps, and each needs a yes.
+- It does not give times. A bike bus timetable does.
+
+{{shared/always}}

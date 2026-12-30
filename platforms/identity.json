@@ -1,0 +1,60 @@
+{
+  "about": "What must stay the same for the directories, and for people who are already connected. A change here is a decision, not an edit.",
+  "claude": {
+    "manifest": {
+      "name": "party-onbici",
+      "displayName": "Party Onbici",
+      "repository": "https://github.com/partyonbici/party_onbici_plugin",
+      "icon": "./.claude-plugin/icon.png"
+    },
+    "mcp": {
+      "mcpServers": {
+        "party-onbici": {
+          "type": "http",
+          "url": "https://mcp.partyonbici.com/mcp"
+        }
+      }
+    },
+    "images": {
+      ".claude-plugin/icon.png": "513ab2847846bb21a7f346e9b052608c905d4a2723a2fae881223cf0362bfefb"
+    }
+  },
+  "chatgpt": {
+    "manifest": {
+      "name": "party-onbici",
+      "displayName": "Party Onbici",
+      "developerName": "Party Onbici Pty Ltd",
+      "category": "Travel"
+    },
+    "mcp": {
+      "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+      "mcpServers": {
+        "party-onbici": {
+          "type": "streamable-http",
+          "url": "https://mcp.partyonbici.com/mcp",
+          "extensions": {
+            "com.openai": {
+              "auth": {
+                "type": "mixed",
+                "authorizationUrl": "https://mcp.partyonbici.com/o/authorize/",
+                "tokenUrl": "https://mcp.partyonbici.com/o/token/",
+                "client": {
+                  "mode": "cimd"
+                },
+                "defaultScopes": [
+                  "rides:read"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "images": {
+      "assets/bicycle-dark.png": "c1072001e3c88ec180a13c92ad2d0dd9fef44f67f34442da3daa9d9066e8b601",
+      "assets/bicycle.png": "8682be3b94114f55adaa17bd2926b828c48fd705897a47444b404c1a49b2128a",
+      "assets/party-onbici-dark.png": "4ef07cc46b859011a4115e86e85e72c1eff56d54b86f22b34dd58b310550f84a",
+      "assets/party-onbici.png": "66fbcd433b0f7d7ee752f5b882d8bfc076f4057274c699dcd7368dd59ceaacdc"
+    }
+  }
+}
