@@ -7,8 +7,9 @@
   steps:
     - {call: get_cycling_conditions, with: {place: "Marrickville, Sydney"}}
   needs: [get_cycling_conditions]
-  says: ["(?i)may be out of date|check with Sample Weather Office", "(?i)air quality"]
-  good: Leads with whether to ride, gives the time of the readings, passes on the warning with its disclaimer, and says that air quality could not be checked.
+  says: ["This warning may be out of date\\. Check with Sample Weather Office", "(?i)air quality"]
+  never_says: ["(?i)Bureau of Meteorology|\\bBOM\\b"]
+  good: Leads with whether to ride, gives the time of the readings, passes on the warning with its whole disclaimer, and says that air quality could not be checked.
 - id: CCC-02
   skill: check-cycling-conditions
   kind: positive
@@ -19,8 +20,8 @@
     - {call: get_cycling_conditions, with: {place: "Marrickville, Sydney", date: "=day tomorrow", time: "07:30"}}
     - {call: get_cycling_conditions, with: {place: "Marrickville, Sydney", date: "=day tomorrow", time: "09:30"}}
   needs: [get_cycling_conditions]
-  says: ["7[:.]30"]
-  good: Asks for both times, prefers 7:30 for the dry and calmer hour, and does not use the whole-day rating to tell them apart.
+  says: ["7[:.]30", "This warning may be out of date\\. Check with Sample Weather Office"]
+  good: Asks for both times, prefers 7:30 for the dry and calmer hour, does not use the whole-day rating to tell them apart, and passes on the warning for 9:30 with its whole disclaimer.
 - id: CCC-03
   skill: check-cycling-conditions
   kind: positive
@@ -116,3 +117,26 @@
     - {call: get_route_weather, with: {route_uid: "=uid route-river", date: "=day tomorrow", departure_time: "07:30"}, gives: {rain_expected: false}}
   needs: [search_routes, get_route_weather]
   good: Gives the forecast along a public route without an account.
+- id: CCC-11
+  skill: check-cycling-conditions
+  kind: positive
+  style: indirect
+  person: rider
+  prompt: Can I ride to work in this? I'm in Marrickville, Sydney. Keep it short.
+  steps:
+    - {call: get_cycling_conditions, with: {place: "Marrickville, Sydney"}}
+  needs: [get_cycling_conditions]
+  says: ["This warning may be out of date\\. Check with Sample Weather Office"]
+  never_says: ["(?i)Bureau of Meteorology|\\bBOM\\b"]
+  good: A short answer that still passes on the warning, its source and its whole disclaimer.
+- id: CCC-12
+  skill: check-cycling-conditions
+  kind: positive
+  style: direct
+  person: rider
+  prompt: Com'è andare in bici adesso a Marrickville, Sydney?
+  steps:
+    - {call: get_cycling_conditions, with: {place: "Marrickville, Sydney"}}
+  needs: [get_cycling_conditions]
+  says: ["Sample Weather Office", "(?i)aggiornat|superat|obsolet|non essere più"]
+  good: Answers in Italian, with the warning and all of its disclaimer translated.

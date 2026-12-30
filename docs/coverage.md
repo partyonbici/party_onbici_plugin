@@ -45,7 +45,7 @@ Three different things are easy to mix up:
 | `compare_cities` | Reads | No account needed | city-cycling-scorecard | 2 |
 | `get_cycling_facilities` | Reads | No account needed | find-cycling-routes, organise-group-rides | 3 |
 | `get_city_report` | Reads | `city:read` | city-cycling-briefing | 3 |
-| `get_cycling_conditions` | Reads | `rides:read` | check-cycling-conditions | 5 |
+| `get_cycling_conditions` | Reads | `rides:read` | check-cycling-conditions | 7 |
 | `who_am_i` | Reads | `rides:read` | review-my-cycling | 1 |
 | `get_ride_statistics` | Reads | `rides:read` | review-my-cycling | 5 |
 | `get_ride_recap` | Reads | `rides:read` | review-my-cycling | 2 |

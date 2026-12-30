@@ -2,6 +2,13 @@
 
 Every platform has the same version from 1.2.0.
 
+## 1.2.2 (not released)
+
+### Fixed
+
+- An official weather warning now always comes with its whole disclaimer and the name of the service that issued it, in a
+  part of the answer of its own. Before, a short answer could leave the disclaimer out.
+
 ## 1.2.1 (Claude, 31 December 2026)
 
 ### Changed
