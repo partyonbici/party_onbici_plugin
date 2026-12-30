@@ -6,13 +6,25 @@ number, a correction the third.
 ## Before every release
 
 - [ ] `python scripts/plugin.py catalogue` finds no difference from the live server
-- [ ] `python scripts/plugin.py check` and `python -m pytest tests -q` pass
+- [ ] `python scripts/plugin.py check` `ruff check scripts tests` and `python -m pytest tests -q --cov` pass
 - [ ] Claude's validator passes: `claude plugin validate --profile directory --strict dist/claude` (2.1.305 or later)
 - [ ] Real assistants were asked the scenarios with both packages, and each failure was read
 - [ ] [The list for trying it by hand](manual-acceptance.md) was done in each app
 - [ ] `CHANGELOG.md` has the date, and `platforms/chatgpt/plugin.json` has the release notes
 - [ ] No icon was changed, added or removed. Claude's directory refuses an update that does
 - [ ] Somebody who may release said yes
+
+## GitHub
+
+Every version people could get has a tag, such as `v1.1.1`, and a [release](https://github.com/partyonbici/party_onbici_plugin/releases)
+with what `CHANGELOG.md` says about it. A version a directory refused has neither.
+
+1. When the ZIP for OpenAI is uploaded, start the workflow **Release** from `main` with **published** off. It runs every
+   check, tags that commit and makes a pre-release, so the tag is what the reviewers have.
+2. When people can get the version, put its date in `CHANGELOG.md`, and turn the pre-release into the latest release:
+   `gh release edit v1.2.0 --prerelease=false --latest`.
+
+It refuses a version that has a tag already. A correction needs a new number. It publishes nothing to Claude or ChatGPT.
 
 ## Claude
 
@@ -33,6 +45,9 @@ release.
 2. Upload it in OpenAI's dashboard as a new version of the **existing** plugin. Do not make a second one.
 3. Only one version can be in review. While an earlier one is, wait for the answer, or cancel it and lose its place.
 4. After it is approved, publish it there. It does not publish itself.
+
+OpenAI has no way to follow a repository, and documents none to upload from a workflow, so steps 2 and 4 are done by hand.
+A change to the server's tools needs no upload: OpenAI scans the published server every day.
 
 ## Going back
 

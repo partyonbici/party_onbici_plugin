@@ -10,10 +10,11 @@ import json
 import math
 import uuid
 import zlib
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from jsonschema import Draft202012Validator
 
@@ -507,9 +508,8 @@ class World:
         found = []
         for route in self.routes.values():
             near = near_lat is None or _km((near_lat, near_lon), (route["start"]["lat"], route["start"]["lon"])) <= radius_km  # type: ignore[arg-type]
-            if near and route["privacy"] == "public" and query.lower() in route["name"].lower() and min_km <= route["distance_km"] <= max_km:
-                if route.get("region", "") != (self.silent_region or "-"):
-                    found.append(self._route_row(route))
+            if near and route["privacy"] == "public" and query.lower() in route["name"].lower() and min_km <= route["distance_km"] <= max_km and route.get("region", "") != (self.silent_region or "-"):
+                found.append(self._route_row(route))
         return {"routes": found, "total": len(found), "unanswered_regions": [self.silent_region] if self.silent_region else []}
 
     def _get_route(self, uid: str) -> Json:

@@ -44,7 +44,8 @@ Python 3.12 or later. Building needs nothing else. Checking needs `requirements-
 ```bash
 python -m pip install -r requirements-dev.txt
 python scripts/plugin.py check
-python -m pytest tests -q
+ruff check scripts tests
+python -m pytest tests -q --cov
 python scripts/plugin.py build
 ```
 

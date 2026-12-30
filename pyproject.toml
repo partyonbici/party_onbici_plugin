@@ -1,0 +1,18 @@
+# Settings for the checks. Nothing here is a package to install.
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "C4", "SIM"]
+# Long lines are left to whoever writes them. The made-up server pairs lists that end together.
+ignore = ["E501", "B905"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.coverage.run]
+source = ["scripts"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+skip_covered = true
+exclude_also = ['if __name__ == "__main__":']

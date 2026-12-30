@@ -1,6 +1,7 @@
 """Each check, shown something wrong. A check that never fails is worth nothing."""
 
 import json
+import re
 import shutil
 import subprocess
 import zipfile
@@ -177,6 +178,8 @@ class TestThePackages:
         _json(copy / "platforms/claude/.claude-plugin/plugin.json", lambda manifest: manifest.update(version="9"))
         _found(checks.everything(copy), "It belongs in VERSION alone")
         (copy / "VERSION").write_text("next\n")
+        _json(copy / "platforms/claude/.claude-plugin/plugin.json", lambda manifest: manifest.pop("version"))
+        _found(checks.packages(copy), "its version is not the one in VERSION")
 
     @pytest.mark.parametrize(
         "file, change, words",
@@ -280,6 +283,41 @@ def test_a_link_to_a_page_that_is_not_there(copy):
 def test_a_reading_skill_that_names_a_change_without_backticks(copy):
     _swap(copy / "skills/review-my-cycling/SKILL.md", "{{shared/always}}", "Then call cancel_party.\n\n{{shared/always}}")
     _found(checks.tool_use(copy), "review-my-cycling: is meant to read only, and uses cancel_party")
+
+
+def test_a_skill_that_is_too_long_or_says_too_little(copy):
+    path = copy / "skills/plan-ride/SKILL.md"
+    text = path.read_text()
+    path.write_text(re.sub(r"(?m)^description: .*$", "description: Plans a ride.", text) + "\nMore." * 500)
+    problems = checks.skill_files(copy)
+    for words in ("not 80 to 1,024", "does not say when to use it", "longer than 500 lines"):
+        _found(problems, words)
+
+
+def test_a_skill_that_should_change_things_and_does_not(copy):
+    _json(copy / "skills/index.json", lambda index: index["review-my-cycling"].update(changes_things=True))
+    _found(checks.tool_use(copy), "review-my-cycling: is meant to change things, and uses no tool that does")
+
+
+def test_a_skill_the_index_does_not_know(copy):
+    _json(copy / "skills/index.json", lambda index: index.pop("plan-ride"))
+    assert not any("plan-ride: is meant to" in problem for problem in checks.tool_use(copy))
+    _found(checks.skill_files(copy), "plan-ride")
+
+
+def test_packages_that_differ_or_are_too_big(copy, monkeypatch):
+    whole = build.package
+
+    def other(platform, root=ROOT, review=None):
+        files = whole(platform, root, review)
+        if platform == "claude":
+            files.update({f"skills/plan-ride/{number}.md": b"x" for number in range(600)})
+        return files
+
+    monkeypatch.setattr(build, "package", other)
+    problems = checks.packages(copy)
+    _found(problems, "the packages do not have the same skills")
+    _found(problems, "claude: has more than 512 files")
 
 
 def test_every_tool_is_covered_and_tried():

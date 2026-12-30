@@ -1,0 +1,87 @@
+name: Release
+
+# Tags the version in VERSION and makes its GitHub release, with the notes from CHANGELOG.md. It publishes nothing to
+# Claude or to ChatGPT: see docs/release.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      published:
+        description: People can already get this version. Leave it off to make a pre-release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Check and build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install --quiet -r requirements-dev.txt
+      - run: python scripts/plugin.py check
+      - run: python -m pytest tests -q --cov
+      - name: The live server has these tools
+        run: python scripts/plugin.py catalogue
+      - run: python scripts/plugin.py build
+      - name: Write the notes
+        env:
+          PUBLISHED: ${{ inputs.published }}
+        run: |
+          if [ "$PUBLISHED" = true ]; then
+            python scripts/plugin.py notes --published > dist/notes.md
+          else
+            python scripts/plugin.py notes > dist/notes.md
+          fi
+      - id: version
+        run: echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: |
+            dist/notes.md
+            dist/party-onbici-claude-*.zip
+          if-no-files-found: error
+
+  # The only job that may write. It runs nothing from the repository or from PyPI.
+  release:
+    name: Tag and release
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PUBLISHED: ${{ inputs.published }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          if gh api "repos/$GH_REPO/git/ref/tags/v$VERSION" --silent 2>/dev/null; then
+            echo "::error::v$VERSION exists already. Raise the number in VERSION, or edit that release."
+            exit 1
+          fi
+          kind=--prerelease
+          if [ "$PUBLISHED" = true ]; then kind=--latest; fi
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --notes-file notes.md "$kind" \
+            "party-onbici-claude-$VERSION.zip#Claude package"

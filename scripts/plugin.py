@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from pluginkit import ROOT, build, contract  # noqa: E402
+from pluginkit import ROOT, build, contract, release, source  # noqa: E402
 
 
 def _say(problems: list[str], good: str) -> int:
@@ -72,6 +72,14 @@ def command_release(options: argparse.Namespace) -> int:
     return _say(checks.published(options.ref), f"{options.ref} is the built Claude package.")
 
 
+def command_notes(options: argparse.Namespace) -> int:
+    try:
+        print(release.notes(published=options.published), end="")
+    except source.SourceError as wrong:
+        return _say([str(wrong)], "")
+    return 0
+
+
 def main(arguments: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True, metavar="command")
@@ -91,6 +99,8 @@ def main(arguments: list[str] | None = None) -> int:
     asked.add_argument("--server", default=contract.SERVER)
     released = add("release-check", command_release, "Check that a branch holds exactly the built Claude package.")
     released.add_argument("--ref", default="claude-release")
+    noted = add("notes", command_notes, "Print what CHANGELOG.md says about the version in VERSION, for its release.")
+    noted.add_argument("--published", action="store_true", help="Refuse a version still marked as not released.")
     options = parser.parse_args(arguments)
     return options.run(options)
 

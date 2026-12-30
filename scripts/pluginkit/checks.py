@@ -6,10 +6,11 @@ import hashlib
 import json
 import re
 import subprocess
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
-from . import ROOT, build, contract, coverage, source
+from . import ROOT, build, contract, coverage, release, source
 
 NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 TOOL_LIKE = re.compile(
@@ -358,7 +359,7 @@ def published(ref: str, root: Path = ROOT) -> list[str]:
     return problems
 
 
-CHECKS = (skill_files, tool_use, tool_contract, scenario_files, packages, nothing_private, documents)
+CHECKS = (skill_files, tool_use, tool_contract, scenario_files, packages, nothing_private, documents, release.problems)
 
 
 def everything(root: Path = ROOT) -> list[str]:

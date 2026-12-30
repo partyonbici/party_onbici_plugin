@@ -23,11 +23,32 @@ Every platform has the same version from 1.2.0.
 
 - The plugin's name, connection, sign-in, permissions and icons on both platforms.
 
-## 1.1.1 (Claude, 28 December 2026)
+## 1.1.1 (28 December 2026)
 
-- Took a web address out of the scorecard skill.
+Claude only.
 
-## 1.1.0
+- Took a web address out of the scorecard skill, which the directory does not allow.
+
+## 1.1.0 (28 December 2026)
+
+Never published. Claude's directory refused it, and 1.1.1 followed the same day. ChatGPT's package was withdrawn from
+review for 1.2.0.
 
 - ChatGPT: first package, with three skills.
 - Claude: conditions at a place, and city officials.
+
+## 1.0.2 (26 December 2026)
+
+Claude only.
+
+- Put back the icon file that the directory had accepted.
+
+## 1.0.1 (26 December 2026)
+
+Never published. Claude's directory refused its new icon.
+
+## 1.0.0 (26 December 2026)
+
+Claude only.
+
+- First version, with four skills: group rides, routes, bike buses and city scorecards.
