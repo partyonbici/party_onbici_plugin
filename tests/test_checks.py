@@ -293,16 +293,16 @@ def test_a_branch_that_is_not_the_package(tmp_path):
         subprocess.run(["git", "-c", "user.name=T", "-c", "user.email=t@x.example", *words], cwd=tmp_path, check=True, capture_output=True)
 
     shutil.copytree(ROOT, tmp_path, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git", "dist", "results", "__pycache__"))
-    git("init", "-q", "-b", "develop")
-    git("checkout", "-q", "--orphan", "main")
+    git("init", "-q", "-b", "main")
+    git("checkout", "-q", "--orphan", "claude-release")
     dist = tmp_path / "dist"
     build.build(tmp_path)
     git("--work-tree", str(dist / "claude"), "add", "-A", "--force", ".")
     git("--work-tree", str(dist / "claude"), "commit", "-q", "-m", "release")
-    assert checks.published("main", tmp_path) == []
+    assert checks.published("claude-release", tmp_path) == []
     (dist / "claude/README.md").write_text("x")
     (dist / "claude/LICENSE").unlink()
     (dist / "claude/extra.md").write_text("x")
     git("--work-tree", str(dist / "claude"), "add", "-A", "--force", ".")
     git("--work-tree", str(dist / "claude"), "commit", "-q", "-m", "drift")
-    assert checks.published("main", tmp_path) == ["main has extra.md, which the build does not", "main has no LICENSE", "main: README.md differs from the build"]
+    assert checks.published("claude-release", tmp_path) == ["claude-release has extra.md, which the build does not", "claude-release has no LICENSE", "claude-release: README.md differs from the build"]

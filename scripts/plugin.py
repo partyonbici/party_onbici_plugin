@@ -90,7 +90,7 @@ def main(arguments: list[str] | None = None) -> int:
     asked.add_argument("--write", action="store_true", help="Replace catalogue/tools.json with what it answers.")
     asked.add_argument("--server", default=contract.SERVER)
     released = add("release-check", command_release, "Check that a branch holds exactly the built Claude package.")
-    released.add_argument("--ref", default="main")
+    released.add_argument("--ref", default="claude-release")
     options = parser.parse_args(arguments)
     return options.run(options)
 

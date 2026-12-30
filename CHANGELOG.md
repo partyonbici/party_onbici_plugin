@@ -17,7 +17,7 @@ Every platform has the same version from 1.2.0.
 - `cycling-insights` in ChatGPT is now four skills. `find-cycling-routes` and `organise-group-rides` do less each. See
   [moving to 1.2.0](docs/migration-1.2.0.md).
 - An empty winner in a comparison is no longer always called a tie. It can mean that a figure is not known.
-- `main` is built from `develop`.
+- `main` is the source. `claude-release` is built from it, and Claude's directory follows that branch.
 
 ### Not changed
 

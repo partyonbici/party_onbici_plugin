@@ -1,6 +1,6 @@
 # Contributing
 
-Work on `develop`. **Never push to `main` by hand:** Claude's directory publishes what lands there by itself. See
+Work from `main`. **Never push to `claude-release` by hand:** Claude's directory publishes what lands there by itself. See
 [releasing](docs/release.md).
 
 ## Writing a skill

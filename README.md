@@ -1,20 +1,20 @@
 # Party Onbici plugin: source
 
-Ride bikes together. This branch, `develop`, is where the [Party Onbici](https://www.partyonbici.com/) plugin for
+Ride bikes together. This branch, `main`, is where the [Party Onbici](https://www.partyonbici.com/) plugin for
 AI assistants is written. One set of skills is built into a package for each platform.
 
 **To use the plugin,** you do not need this branch. See [how to connect an assistant](https://www.partyonbici.com/mcp/).
 
 | Branch | What it holds |
 |---|---|
-| `develop` | The source: skills, platform files, checks, tests and documents |
-| `main` | The built Claude package, and nothing else. Claude's directory reads it, and publishes what is pushed there |
+| `main` | The source: skills, platform files, checks, tests and documents |
+| `claude-release` | The built Claude package, and nothing else. Claude's directory reads it, and publishes what is pushed there |
 
 ## Platforms
 
 | Platform | Package |
 |---|---|
-| Claude | `dist/claude`, which becomes `main` |
+| Claude | `dist/claude`, which becomes `claude-release` |
 | ChatGPT | `dist/party-onbici-chatgpt-<version>.zip` |
 
 Where people can get each of them is on [our page about assistants](https://www.partyonbici.com/mcp/).

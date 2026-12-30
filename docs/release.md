@@ -16,14 +16,14 @@ number, a correction the third.
 
 ## Claude
 
-Claude's directory follows `main` and publishes a push there by itself once its checks pass. So a push to `main` **is** the
+Claude's directory follows the branch `claude-release` and publishes a push there by itself once its checks pass. So a push to `claude-release` **is** the
 release.
 
 1. `python scripts/plugin.py build`
-2. In a checkout of `main`, replace everything except `.git` and `.gitignore` with what is in `dist/claude`.
-3. Commit it as `release: 1.2.0`, on top of what is there. Never rewrite the history of `main`: the directory's icon
+2. In a checkout of `claude-release`, replace everything except `.git` and `.gitignore` with what is in `dist/claude`.
+3. Commit it as `release: 1.2.0`, on top of what is there. Never rewrite the history of `claude-release`: the directory's icon
    address points at an old commit.
-4. `python scripts/plugin.py release-check --ref main` says whether the branch is the package, file for file.
+4. `python scripts/plugin.py release-check --ref claude-release` says whether the branch is the package, file for file.
 5. Push, and look at the plugin's page in the directory afterwards.
 
 ## ChatGPT
@@ -38,8 +38,8 @@ release.
 
 The skills are text, and the server does not depend on them. Going back loses no data, and nobody has to connect again.
 
-- **Claude:** on `main`, `git revert` the release commit, raise the third number in `.claude-plugin/plugin.json`, and push.
-  The directory and people's apps take a higher version, not a lower one. Then do the same on `develop`.
+- **Claude:** on `claude-release`, `git revert` the release commit, raise the third number in `.claude-plugin/plugin.json`, and push.
+  The directory and people's apps take a higher version, not a lower one. Then do the same on `main`.
 - **ChatGPT:** publish the earlier approved version in the dashboard. If 1.2.0 is still in review, cancel it.
 - **A skill that does harm:** the connection can be switched off on the server for everyone at once, which stops every
   tool. Ask whoever runs the server.
