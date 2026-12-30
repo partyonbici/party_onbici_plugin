@@ -2,7 +2,7 @@
 
 Every platform has the same version from 1.2.0.
 
-## 1.2.2 (not released)
+## 1.2.2 (Claude, 31 December 2026)
 
 ### Fixed
 
