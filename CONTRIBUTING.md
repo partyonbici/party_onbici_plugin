@@ -48,6 +48,11 @@ it first: it is how you say that you have read them.
 2. Add it to `PLATFORMS` in `scripts/pluginkit/source.py`, to `MANIFESTS` in `build.py`, and to `platforms/identity.json`.
 3. Add its limits to `scripts/pluginkit/checks.py` and its way of connecting to `tests/mock/people.json`.
 
+## The test tools
+
+`requirements-dev.in` names them. `requirements-dev.txt` pins each to its exact contents, and says at its top how to
+make it again. Building a package needs none of them.
+
 ## Keep out of this repository
 
 It is public. Do not add keys, tokens, passwords, test accounts, real people's details, private addresses, or anything

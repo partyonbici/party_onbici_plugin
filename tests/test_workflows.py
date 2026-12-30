@@ -40,5 +40,18 @@ def test_only_the_release_job_may_write_and_it_runs_nothing_of_ours():
 def test_a_person_starts_a_release_from_main():
     release = WORKFLOWS["release.yml"]
     assert list(release[True]) == ["workflow_dispatch"]
-    assert release["jobs"]["build"]["if"] == "github.ref == 'refs/heads/main'"
-    assert release["jobs"]["release"]["needs"] == "build"
+    assert release["jobs"]["check"]["if"] == "github.ref == 'refs/heads/main'"
+    assert (release["jobs"]["build"]["needs"], release["jobs"]["release"]["needs"]) == ("check", "build")
+
+
+def test_the_package_is_made_where_nothing_was_downloaded_to_run():
+    jobs = WORKFLOWS["release.yml"]["jobs"]
+    runs = {name: " ".join(step.get("run", "") for step in job["steps"]) for name, job in jobs.items()}
+    assert [name for name, run in runs.items() if "plugin.py build" in run] == ["build"]
+    assert [name for name, run in runs.items() if re.search(r"pip|npx|curl", run)] == ["check"]
+
+
+def test_every_test_tool_is_pinned_to_its_contents():
+    lines = (ROOT / "requirements-dev.txt").read_text().replace("\\\n", " ").splitlines()
+    pinned = [line for line in lines if line.strip() and not line.startswith("#")]
+    assert pinned and all("==" in line and "--hash=sha256:" in line for line in pinned)
