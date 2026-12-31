@@ -2,7 +2,9 @@
 
 Every platform has the same version from 1.2.0.
 
-## 1.2.3 (Claude, 31 December 2026)
+## 1.2.3 (not released)
+
+Claude's directory refused it on 31 December 2026, because it changes the icon. People still get 1.2.2.
 
 ### Changed
 
