@@ -5,7 +5,7 @@
       "name": "party-onbici",
       "displayName": "Party Onbici",
       "repository": "https://github.com/partyonbici/party_onbici_plugin",
-      "icon": "https://raw.githubusercontent.com/partyonbici/party_onbici_plugin/967d608ffb902b70295f8aceeb4a361b0aaf85c2/.claude-plugin/icon.png"
+      "icon": "./.claude-plugin/icon.png"
     },
     "mcp": {
       "mcpServers": {
@@ -15,7 +15,9 @@
         }
       }
     },
-    "images": {}
+    "images": {
+      ".claude-plugin/icon.png": "513ab2847846bb21a7f346e9b052608c905d4a2723a2fae881223cf0362bfefb"
+    }
   },
   "chatgpt": {
     "manifest": {

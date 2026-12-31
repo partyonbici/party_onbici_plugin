@@ -2,7 +2,16 @@
 
 Every platform has the same version from 1.2.0.
 
+## 1.2.5 (not released)
+
+### Changed
+
+- The same as 1.2.2, with the icon file and its place in the package as they were. Claude's directory takes a new icon only
+  from the upload on the plugin's page, not from an update.
+
 ## 1.2.4 (not released)
+
+Claude's directory refused it on 31 December 2026, because the changed text holds a web address.
 
 ### Changed
 
