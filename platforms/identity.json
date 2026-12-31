@@ -15,9 +15,7 @@
         }
       }
     },
-    "images": {
-      ".claude-plugin/icon.png": "513ab2847846bb21a7f346e9b052608c905d4a2723a2fae881223cf0362bfefb"
-    }
+    "images": {}
   },
   "chatgpt": {
     "manifest": {
