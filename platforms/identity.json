@@ -5,7 +5,7 @@
       "name": "party-onbici",
       "displayName": "Party Onbici",
       "repository": "https://github.com/partyonbici/party_onbici_plugin",
-      "icon": "./.claude-plugin/icon.png"
+      "icon": "https://raw.githubusercontent.com/partyonbici/party_onbici_plugin/967d608ffb902b70295f8aceeb4a361b0aaf85c2/.claude-plugin/icon.png"
     },
     "mcp": {
       "mcpServers": {

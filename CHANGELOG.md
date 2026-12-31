@@ -2,6 +2,13 @@
 
 Every platform has the same version from 1.2.0.
 
+## 1.2.3 (Claude, 31 December 2026)
+
+### Changed
+
+- The listing in Claude's directory asks for the red bike as its icon, by its web address. The icon inside the package is
+  the same file as before, because the directory refuses an update that changes an image.
+
 ## 1.2.2 (Claude, 31 December 2026)
 
 ### Fixed
